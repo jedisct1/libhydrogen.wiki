@@ -23,5 +23,5 @@ uint8_t h1[hydro_hash128_BYTES], h2[hydro_hash128_BYTES];
 hydro_hash128_keygen(k);
 hydro_hash128_hash(h1, "test", 4, "context1", k);
 hydro_hash128_hash(h2, "test", 4, "context2", k);
-/* h1 != h2 even if the key and the input are the same */
+/* h1 != h2 even if the key and input are the same */
 ```
