@@ -1,3 +1,5 @@
+![libhydrogen](https://raw.github.com/jedisct1/libhydrogen/master/logo.png)
+
 The Hydrogen library is a small, easy-to-use, hard-to-misuse cryptographic library for constrained environments.
 
 Features:
