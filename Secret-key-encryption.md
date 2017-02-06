@@ -23,8 +23,8 @@ if (hydro_secretbox_decrypt(decrypted, ciphertext, CIPHERTEXT_LEN, 0, CONTEXT, k
 ## Purpose
 
 This operation:
-- Encrypts a message with a key and a nonce to keep it confidential
-- Generates a nonce and computes an authentication tag. This tag is used to make sure that the message hasn't been tampered with before decrypting it.
+- Encrypts a message with a secret key to keep it confidential
+- Computes a nonce and an authentication tag. This tag is used to make sure that the message hasn't been tampered with before decrypting it.
 
 A single key is used both to encrypt/sign and verify/decrypt messages. For this reason, it is critical to keep the key confidential.
 
