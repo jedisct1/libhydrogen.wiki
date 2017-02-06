@@ -80,3 +80,20 @@ If the authentication tag doesn't appear to be valid for these parameters, the f
 #define hydro_secretbox_HEADERBYTES (20 + 16)
 #define hydro_secretbox_KEYBYTES 32
 ```
+
+## Algorithms
+
+```
+kmac || kn || ke = H(k=key, m=msg_id || {0})
+k0 = H"(m=msg, k=kn) ^ r
+nonce = H'({0}, k=k0)
+e = E(m=msg, nonce={0} || nonce, k=ke)
+mac = H"(m=nonce || e, k=kmac)
+c = nonce || mac || e
+```
+
+- `r`: PRG output
+- `E`: XChaCha20
+- `H`: ChaCha20 (first block with feedback)
+- `H'`: HChaCha20
+- `H"`: SipHash128-2-4
