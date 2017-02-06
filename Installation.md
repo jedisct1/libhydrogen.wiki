@@ -36,3 +36,5 @@ void setup(void)
     }
 }
 ```
+
+The `HYDRO_VERSION_MAJOR` and `HYDRO_VERSION_MINOR` macros can be used for conditional compilation according to the library version. API and ABI changes will never occur without a change of the major version.
