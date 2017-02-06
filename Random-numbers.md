@@ -2,7 +2,9 @@
 
 ## Example
 ```c
-uint32_t random_uint32 = randombytes_random();
+uint32_t r_uint32 = randombytes_random();
+
+uint32_t r_between_0_and_99 = randombytes_uniform(0, 100);
 
 uint8_t buf[32];
 randombytes_buf(buf, sizeof buf);
@@ -18,6 +20,14 @@ uint32_t randombytes_random(void);
 ```
 
 The `randombytes_random()` returns an unsigned 32-bit random number.
+
+## Generating random numbers in an interval
+
+```c
+uint32_t randombytes_uniform(const uint32_t upper_bound);
+```
+
+Return a random number in the `0` (inclusive) to `upper_bound` (exclusive) interval.
 
 ## Generating an arbitrary long random sequence
 
