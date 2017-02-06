@@ -45,4 +45,4 @@ This function is mainly useful for writing tests.
 
 ## Algorithms
 
-ChaCha20/12. In order to prevent backtracking, the key is replaced after 1024 bytes have been generated.
+ChaCha20/12. A key is replaced after 1024 bytes have been generated.
