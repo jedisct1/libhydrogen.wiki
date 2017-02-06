@@ -54,11 +54,11 @@ hydro_hash128_final(&state, hash);
 
 This API quickly computes a fingerprint for an arbitrary long message.
 
-Unlike [[Generic hashing|Generic hashing]], this specialized API only produces 128-bit fingerprints and requires a 128-bit key. However, it is faster and has a smaller footprint.
+Unlike [[generic hashing|Generic hashing]], this specialized API only produces 128-bit fingerprints and requires a 128-bit key. However, it is faster and has a smaller footprint.
 
 Sample use cases:
 - Creating unique identifiers to index arbitrary long data
-- Message authentication code
+- Message authentication codes
 
 ## Usage
 
