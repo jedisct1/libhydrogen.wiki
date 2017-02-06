@@ -1,7 +1,5 @@
 # Generating random data
 
-The library provides a set of functions to generate unpredictable data, suitable for creating secret keys.
-
 ## Example
 ```c
 uint32_t r_uint32 = randombytes_random();
@@ -14,6 +12,10 @@ randombytes_buf(buf, sizeof buf);
 uint8_t seed[hydro_randombytes_SEED] = { 0 };
 randombytes_buf_deterministic(buf, sizeof buf, seed);
 ```
+
+## Purpose
+
+Generate unpredictable data, suitable for creating secret keys.
 
 ## 32-bit random numbers
 
