@@ -1,5 +1,9 @@
 # Installing libhydrogen
 
+## Downloading the source code
+
+The source code can be downloaded from the GitHub repository: https://github.com/jedisct1/libhydrogen .
+
 ## Unix-like systems
 
 Review the `Makefile` file and use the `make` command to create a static `libhydrogen.a` library.
