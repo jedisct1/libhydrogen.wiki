@@ -19,7 +19,7 @@ uint32_t randombytes_random(void);
 
 The `randombytes_random()` returns an unsigned 32-bit random number.
 
-## Filling an arbitrary-long buffer with random numbers
+## Generating an arbitrary long random sequence
 
 ```c
 void randombytes_buf(void *buf, size_t len);
