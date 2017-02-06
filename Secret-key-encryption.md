@@ -96,4 +96,4 @@ c = n || mac || e
 - `E`: XChaCha20/12
 - `H`: ChaCha20/12 (first block with feedback)
 - `H'`: HChaCha20/12
-- `H"`: SipHash128-2-4
+- `H"`: SipHash128/2-4
