@@ -6,5 +6,5 @@
 * [[Generic hashing|Generic hashing]]
 * [[Key derivation|Key derivation]]
 * [[Secret-key encryption|Secret-key encryption]]
-* [[Digital signatures|Digital signatures]]
+* [[Public-key signatures|Public-key signatures]]
 * [[Helpers|Helpers]]
