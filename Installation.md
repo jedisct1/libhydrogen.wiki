@@ -8,7 +8,7 @@ Alternatively, just add `hydrogen.c` to your project, and use `hydrogen.h` for p
 
 ## Windows
 
-Use MingW.
+Use MingW with the standard Makefile.
 
 ## Arduino IDE
 
