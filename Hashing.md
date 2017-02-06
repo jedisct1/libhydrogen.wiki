@@ -60,7 +60,7 @@ Sample use cases:
 
 ## Usage
 
-This API requires a context to be provided. Refer to the documentation on [[contexts|Contexts]] for more information.
+This API requires a context. Refer to the documentation on [[contexts|Contexts]] for more information.
 
 ```c
 void hydro_hash_keygen(uint8_t *key, size_t key_len);
