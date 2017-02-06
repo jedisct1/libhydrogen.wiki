@@ -21,7 +21,7 @@ uint32_t randombytes_random(void);
 
 The `randombytes_random()` returns an unsigned 32-bit random number.
 
-## Random numbers within an interval
+## Random numbers within an arbitrary interval
 
 ```c
 uint32_t randombytes_uniform(const uint32_t upper_bound);
