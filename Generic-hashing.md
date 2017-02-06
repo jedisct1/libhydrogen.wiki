@@ -40,7 +40,7 @@ hydro_hash_hash(hash, sizeof hash, MESSAGE, MESSAGE_LEN, CONTEXT, key, sizeof ke
 #define MESSAGE_PART2 "is longer than expected"
 #define MESSAGE_PART2_LEN 23
 
-uint8_t hash[hydri_hash_BYTES];
+uint8_t hash[hydro_hash_BYTES];
 uint8_t key[hydro_hash_KEYBYTES];
 hydro_hash_state state;
 
