@@ -27,7 +27,7 @@ The `randombytes_random()` returns an unsigned 32-bit random number.
 uint32_t randombytes_uniform(const uint32_t upper_bound);
 ```
 
-Return a random number within the `0` (inclusive) to `upper_bound` (exclusive) interval.
+Return an unbiased random number within the `0` (inclusive) to `upper_bound` (exclusive) interval.
 
 ## Generating an arbitrary long random sequence
 
