@@ -2,4 +2,5 @@
 * [[Installation|Installation]]
 * [[Contexts|Contexts]]
 * [[Random numbers|Random numbers]]
-* [[Hashing|Hashing]]
+* [[128-bit hashing|128-bit hashing]]
+* [[Generic hashing|Generic hashing]]
