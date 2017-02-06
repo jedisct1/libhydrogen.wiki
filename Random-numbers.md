@@ -1,4 +1,6 @@
-# Cryptographically-secure random numbers
+# Generating random data
+
+The library provides a set of functions to generate unpredictable data, suitable for creating secret keys.
 
 ## Example
 ```c
@@ -56,3 +58,7 @@ This function is mainly useful for writing tests.
 ## Algorithms
 
 ChaCha20/12. A key is replaced after 1024 bytes have been generated.
+
+## Note
+
+If this is used in an application inside a VM, and the VM is snapshotted and restored, then the above functions may produce the same output.
