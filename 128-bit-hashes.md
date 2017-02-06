@@ -9,7 +9,7 @@
 
 uint8_t hash[hydro_hash128_BYTES];
 
-hydro_hash128_hash128(hash, sizeof hash, MESSAGE, MESSAGE_LEN, CONTEXT, NULL, 0);
+hydro_hash128_hash(hash, MESSAGE, MESSAGE_LEN, CONTEXT, NULL, 0);
 ```
 
 ## Single-part example with a key
@@ -24,7 +24,7 @@ uint8_t key[hydro_hash128_KEYBYTES];
 
 hydro_hash128_keygen(key);
 
-hydro_hash128_hash128(hash, MESSAGE, MESSAGE_LEN, CONTEXT, key);
+hydro_hash128_hash(hash, MESSAGE, MESSAGE_LEN, CONTEXT, key);
 ```
 
 ## Multi-part example with a key
@@ -65,17 +65,18 @@ Sample use cases:
 This API requires a context. Refer to the documentation on [[contexts|Contexts]] for more information.
 
 ```c
-void hydro_hash128_keygen(uint8_t *key);
+void hydro_hash128_keygen(uint8_t key[hydro_hash128_KEYBYTES]);
 ```
 
 The `hydro_hash128_keygen()` function creates a secret key suitable for use with the `hydro_hash128_*` API.
 
 ```c
-int hydro_hash128_hash128(uint8_t *out, const void *in_,
-    size_t in_len, const char ctx[hydro_hash128_CONTEXTBYTES], const uint8_t *key);
+int hydro_hash128_hash(uint8_t out[hydro_hash128_BYTES], const void *in_,
+    size_t in_len, const char ctx[hydro_hash128_CONTEXTBYTES],
+    const uint8_t key[hydro_hash128_KEYBYTES]);
 ```
 
-The `hydro_hash128_hash128()` function puts a fingerprint of the message `in_` whose length is `inlen` bytes into `out`.
+The `hydro_hash128_hash()` function puts a fingerprint of the message `in_` whose length is `inlen` bytes into `out`.
 
 `key` can be `NULL`. In this case, a message will always have the same fingerprint, similar to the `MD5` or `SHA-1` functions for which `hydro_hash128()` is a faster and more secure alternative.
 
@@ -83,11 +84,14 @@ But a key can also be specified. A message will always have the same fingerprint
 
 ```c
 int hydro_hash128_init(hydro_hash128_state *state,
-    const char ctx[hydro_hash128_CONTEXTBYTES], const uint8_t *key,);
+    const char                              ctx[hydro_hash128_CONTEXTBYTES],
+    const uint8_t                           key[hydro_hash128_KEYBYTES]);
 
-int hydro_hash128_update(hydro_hash128_state *state, const void *in_, size_t in_len);
+int hydro_hash128_update(
+    hydro_hash128_state *state, const void *in_, size_t in_len);
 
-int hydro_hash128_final(hydro_hash128_state *state, uint8_t *out);
+int hydro_hash128_final(
+    hydro_hash128_state *state, uint8_t out[hydro_hash128_BYTES]);
 ```
 
 The message doesn't have to be provided as a single chunk. The `hash128` operation also supports a streaming API.
