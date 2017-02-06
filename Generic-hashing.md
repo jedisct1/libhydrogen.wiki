@@ -1,6 +1,6 @@
 # Generic hashing
 
-This API is similar to the [[128-bit hashing|128-bit hashing]] API, but offers more flexibility regarding the key and output sizes, at the expense of an increased code size.
+This API is similar to the [[128-bit hashing|128-bit hashes]] API, but offers more flexibility regarding the key and output sizes, at the expense of an increased code size.
 
 It accepts any key size between 128 and 256 bits, and can produce a result of any size from 128 bits to 524,280 bits.
 
