@@ -1,4 +1,8 @@
-# Hashing
+# Generic hashing
+
+This API is similar to the [[Hashing|Hashing]] API, but offers more flexibility regarding the key and output sizes, at the expense of an increased code size.
+
+It accepts any key size between 128 and 256 bits, and can produce a result of any size from 128 bits to 524,280 bits.
 
 ## Single-part example without a key
 
