@@ -30,8 +30,8 @@ The `randombytes_buf()` function stores `len` bytes into `buf` that are indistin
 ## Deterministic random numbers
 
 ```c
-void randombytes_buf_deterministic(void *buf, size_t len,
-    const uint8_t seed[randombytes_SEEDBYTES]);
+void randombytes_buf_deterministic(
+    void *buf, size_t len, const uint8_t seed[randombytes_SEEDBYTES]);
 ```
 
 The `randombytes_buf_deterministic()` function stores `len` bytes into `buf` indistinguishable from random bytes without knowing `seed`. For a given seed, this function will always output the same sequence.
