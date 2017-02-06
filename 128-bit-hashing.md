@@ -1,4 +1,4 @@
-# 128-bit hashes
+# 128-bit hashing
 
 ## Single-part example without a key
 
