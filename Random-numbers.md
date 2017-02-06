@@ -45,4 +45,4 @@ This function is mainly useful for writing tests.
 
 ## Algorithms
 
-ChaCha20/12. A key is replaced after 1024 bytes have been derived.
+ChaCha20/12. A key is replaced after 1024 bytes have been generated.
