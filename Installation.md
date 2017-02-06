@@ -17,3 +17,22 @@ Review the `Makefile.arduino` file and use the `make package` command to create 
 The header file to include in your projects is `<hydrogen.h>`.
 
 Call `hydro_init()` as soon as possible in the `setup()` function of your sketch.
+
+## Usage on all systems
+
+The `hydrogen.h` file contains the prototypes of all the public functions from the API, as well as the related macro definitions.
+
+The `hydro_init()` function must be called before any other function of the library. This ensures optimal performance and correct initialization of the random numbers generator.
+
+The function returns `0` on success, and `-1` if the initialization procedure failed, but might complete if tried again at a later time.
+
+```c
+#include <hydrogen.h>
+
+void setup(void)
+{
+    if (hydro_init() != 0) {
+        abort();
+    }
+}
+```
