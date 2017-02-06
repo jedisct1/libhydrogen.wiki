@@ -120,7 +120,7 @@ This alternative API is especially useful to process very large files and data s
 
 ## Algorithm details
 
-- `SipHash128/2-4(context || message)
+- `SipHash128/2-4(context || message)`
 
 ## Notes
 
