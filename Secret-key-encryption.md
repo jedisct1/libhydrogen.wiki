@@ -86,10 +86,10 @@ If the authentication tag doesn't appear to be valid for these parameters, the f
 ```
 kmac || kn || ke = H(k=key, m=msg_id || {0})
 k0 = H"(m=msg, k=kn) ^ r
-nonce = H'({0}, k=k0)
-e = E(m=msg, nonce={0} || nonce, k=ke)
-mac = H"(m=nonce || e, k=kmac)
-c = nonce || mac || e
+n = H'({0}, k=k0)
+e = E(m=msg, n=n || {0}, k=ke)
+mac = H"(m=n || e, k=kmac)
+c = n || mac || e
 ```
 
 - `r`: PRG output
