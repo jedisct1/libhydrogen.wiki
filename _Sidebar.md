@@ -1,4 +1,5 @@
 * [[Home|Home]]
+* [[Installation|Installation]]
 * [[Contexts|Contexts]]
 * [[Random numbers|Random numbers]]
 * [[Hashing|Hashing]]
