@@ -36,3 +36,13 @@ void randombytes_buf_deterministic(void *buf, const size_t len,
 
 The `randombytes_buf_deterministic()` function stores `len` bytes into `buf` indistinguishable from random bytes without knowing `seed`. For a given seed, this function will always output the same sequence.
 This function is mainly useful for writing tests.
+
+## Constants
+
+```c
+#define randombytes_SEEDBYTES 32
+```
+
+## Algorithms
+
+ChaCha20/12. In order to prevent backtracking, the key is replaced after 1024 bytes have been generated.
