@@ -1,4 +1,4 @@
-# Generating cryptographically-secure random numbers
+# Cryptographically-secure random numbers
 
 ## Example
 ```c
