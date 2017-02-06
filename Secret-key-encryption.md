@@ -93,7 +93,7 @@ c = n || mac || e
 ```
 
 - `r`: PRG output
-- `E`: XChaCha20
-- `H`: ChaCha20 (first block with feedback)
-- `H'`: HChaCha20
+- `E`: XChaCha20/12
+- `H`: ChaCha20/12 (first block with feedback)
+- `H'`: HChaCha20/12
 - `H"`: SipHash128-2-4
