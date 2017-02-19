@@ -47,8 +47,8 @@ The `hydro_kdf_derive_from_key()` function derives a `subkey_id`-th subkey `subk
 ```c
 #define hydro_kdf_CONTEXTBYTES 8
 #define hydro_kdf_KEYBYTES 32
-#define hydro_kdf_SUBKEYBYTES_MAX 65535
-#define hydro_kdf_SUBKEYBYTES_MIN 16
+#define hydro_kdf_BYTES_MAX 65535
+#define hydro_kdf_BYTES_MIN 16
 ```
 
 ## Algorithm
