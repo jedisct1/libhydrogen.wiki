@@ -11,9 +11,9 @@ uint8_t subkey3[64];
 
 hydro_kdf_keygen(master_key);
 
-hydro_kdf_derive_from_key(subkey1, sizeof subkey1, CONTEXT, 1, master_key);
-hydro_kdf_derive_from_key(subkey2, sizeof subkey2, CONTEXT, 2, master_key);
-hydro_kdf_derive_from_key(subkey3, sizeof subkey3, CONTEXT, 3, master_key);
+hydro_kdf_derive_from_key(subkey1, sizeof subkey1, 1, CONTEXT, master_key);
+hydro_kdf_derive_from_key(subkey2, sizeof subkey2, 2, CONTEXT, master_key);
+hydro_kdf_derive_from_key(subkey3, sizeof subkey3, 3, CONTEXT, master_key);
 ```
 
 ## Purpose
@@ -34,7 +34,7 @@ The `hydro_kdf_keygen()` function creates a master key.
 
 ```c
 int hydro_kdf_derive_from_key(uint8_t *subkey, size_t subkey_len,
-    const char ctx[hydro_kdf_CONTEXTBYTES], uint64_t subkey_id,
+    uint64_t subkey_id, const char ctx[hydro_kdf_CONTEXTBYTES],
     const uint8_t key[hydro_kdf_KEYBYTES]);
 ```
 
