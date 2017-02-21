@@ -54,6 +54,7 @@ if (hydro_dh_xx_4(&st_server, &kp_server, NULL, response3, NULL) != 0) {
 }
 // Done! session_kp.tx is the key for sending data to the client,
 // and session_kp.rx is the key for receiving data from the client.
+// The session keys are the same as those computed by the client, only swapped.
 ```
 
 Annex: declarations
