@@ -136,7 +136,7 @@ It validates the response, computes a session key and puts it into `kp`.
 
 The client can send a dummy static public key if authentication is not required.
 
-`kp->tx` (`hydro_kx_SESSIONKEYBYTES` bytes long) is a key that the client can use in order to encrypt data sent to the server, and `kp->rx` (`hydro_kx_SESSIONKEYBYTES` bytes long) is a key that can be used in the opposite direction.
+`kp->tx` (`hydro_kx_SESSIONKEYBYTES` bytes) is a key that the client can use in order to encrypt data sent to the server, and `kp->rx` (`hydro_kx_SESSIONKEYBYTES` bytes) is a key that can be used in the opposite direction.
 
 `peer_static_pk` can be `NULL`, but if it is not, the function will use it to store a copy of the server's public key.
 The client can then decide to drop the connection if it doesn't match an expected key.
@@ -160,7 +160,7 @@ The `hydro_kx_xx_4()` function has to be called by the server after having recei
 
 It validates the response, computes the session key (identical to the one computed by the client) and puts it into `kp`.
 
-`kp->tx` (`hydro_kx_SESSIONKEYBYTES` bytes long) is a key that the server can use in order to encrypt data sent to the client, and `kp->rx` (`hydro_kx_SESSIONKEYBYTES` bytes long) is a key that can be used in the opposite direction.
+`kp->tx` (`hydro_kx_SESSIONKEYBYTES` bytes) is a key that the server can use in order to encrypt data sent to the client, and `kp->rx` (`hydro_kx_SESSIONKEYBYTES` bytes) is a key that can be used in the opposite direction.
 
 `peer_static_pk` can be `NULL`, but if it is not, the function will use it to store a copy of the client's public key.
 The client can then decide to drop the connection if it doesn't match an expected key.
