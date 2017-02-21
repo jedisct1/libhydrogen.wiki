@@ -54,7 +54,7 @@ if (hydro_dh_xx_4(&st_server, &kp_server, NULL, response3, NULL) != 0) {
 }
 // Done! session_kp.tx is the key for sending data to the client,
 // and session_kp.rx is the key for receiving data from the client.
-// The session keys are the same as those computed by the client, only swapped.
+// The session keys are the same as those computed by the client, but swapped.
 ```
 
 Annex: declarations
@@ -63,3 +63,16 @@ uint8_t response1[hydro_dh_RESPONSE1BYTES];
 uint8_t response2[hydro_dh_RESPONSE2BYTES];
 uint8_t response3[hydro_dh_RESPONSE3BYTES];
 ```
+
+## Purpose
+
+Using this API, a client and a server can securely exchange ephemeral session keys.
+
+This API is designed for online protocols, and requires two round trips:
+- The initiator (client) sends a key exchange request
+- The listener (server) receives the request, validates it, and sends a response to the client. The server learns the client public key as well, and can drop the connection if it doesn't match an expected public key.
+- The client validates the response, compute the session keys, and sends a last packet to the server. The client learns the server public key as well, and can drop the connection if it doesn't match an expected public key.
+- The server use this packet and previous data in order to compute the same session keys.
+
+The underlying protocol is based on the [Noise](http://noiseprotocol.org/) protocol.
+
