@@ -7,4 +7,5 @@
 * [[Key derivation|Key derivation]]
 * [[Secret-key encryption|Secret-key encryption]]
 * [[Public-key signatures|Public-key signatures]]
+* [[Key exchange|Key exchange]]
 * [[Helpers|Helpers]]
