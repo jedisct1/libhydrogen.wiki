@@ -80,6 +80,8 @@ The underlying protocol is based on the [Noise](http://noiseprotocol.org/) speci
 
 ## Usage
 
+### Generating static keys
+
 ```c
 void hydro_kx_keygen(hydro_kx_keypair *static_kp);
 ```
@@ -87,6 +89,8 @@ void hydro_kx_keygen(hydro_kx_keypair *static_kp);
 The `hydro_kx_keygen()` function generates a long-term key pair. `kp->pk` contains the public key (`hydro_kx_PUBLICKEYBYTES` bytes long) and `kp->sk` contains the secret key (`hydro_kx_SECRETKEYBYTES` bytes long).
 
 These long-term keys can be reused indefinitely, even though rotating them from time to time is highly recommended in case the secret key ever gets leaked.
+
+### First message (client->server)
 
 ```c
 int hydro_kx_xx_1(hydro_kx_state *state,
@@ -100,6 +104,8 @@ The `hydro_kx_xx_1()` function is called by a client initiating a connection. It
 
 If the `psk` is set, the server can detect a suspicious request after the first packet is received. Without a `psk`, an additional round trip is required.
 
+### Second message (server->client)
+
 ```c
 int hydro_kx_xx_2(hydro_kx_state *state,
     uint8_t                       response2[hydro_kx_RESPONSE2BYTES],
@@ -111,6 +117,8 @@ The `hydro_kx_xx_2()` function has to be called by the server after a client req
 It validates the request, computes an ephemeral key pair, and puts the response to send to the client into `response2`.
 
 The function returns `0` on success and `-1` is the received packet doesn't appear to be valid.
+
+### Third message (client->server)
 
 ```c
 int hydro_kx_xx_3(hydro_kx_state *state, hydro_kx_session_keypair *kp,
@@ -135,6 +143,8 @@ It returns `0` on success and `-1` is the received packet doesn't appear to be v
 
 `kp` contains the final session key at this point. Payload can already be sent by the client without waiting for the server to compute the session keys on its end.
 
+### Processing the last packet (from the client, by the server)
+
 ```c
 int hydro_kx_xx_4(hydro_kx_state *state, hydro_kx_session_keypair *kp,
     uint8_t       peer_static_pk[hydro_kx_PUBLICKEYBYTES],
@@ -150,3 +160,5 @@ It validates the response, computes the session key (identical to the one comput
 
 `peer_static_pk` can be `NULL`, but if it is not, the function will use it to store a copy of the client's public key.
 The client can then decide to drop the connection if it doesn't match an expected key.
+
+The function returns `0` on success and `-1` is the received packet doesn't appear to be valid.
