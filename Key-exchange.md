@@ -194,10 +194,7 @@ typedef struct hydro_kx_session_keypair {
 } hydro_kx_session_keypair;
 
 typedef struct hydro_kx_state {
-    hydro_kx_keypair eph_kp;
-    uint8_t          h[32];
-    uint8_t          ck[32];
-    uint8_t          k[32];
+  ...
 } hydro_kx_state;
 ```
 
