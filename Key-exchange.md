@@ -70,9 +70,9 @@ Using this API, a client and a server can securely exchange ephemeral session ke
 
 This API is designed for online protocols, and requires two round trips:
 - The initiator (client) sends a key exchange request.
-- The listener (server) receives the request, validates it, and sends a response to the client. The server learns the client public key as well, and can drop the connection if it doesn't match an expected public key.
+- The listener (server) receives the request, validates it, and sends a response to the client.
 - The client validates the response, compute the session keys, and sends a last packet to the server. The client learns the server public key as well, and can drop the connection if it doesn't match an expected public key.
-- The server use this packet and previous data in order to compute the same session keys.
+- The server use this packet and previous data in order to compute the same session keys. The server learns the client public key as well, and can drop the connection if needed.
 
 Two sessions keys are eventually computed. The former can be used to encrypt data sent from the client to the server, the later can be used in the other direction.
 
@@ -109,3 +109,44 @@ int hydro_kx_xx_2(hydro_kx_state *state,
 
 The `hydro_kx_xx_2()` function has to be called by the server after a client request `response1` has been received.
 It validates the request, computes an ephemeral key pair, and puts the response to send to the client into `response2`.
+
+The function returns `0` on success and `-1` is the received packet doesn't appear to be valid.
+
+```c
+int hydro_kx_xx_3(hydro_kx_state *state, hydro_kx_session_keypair *kp,
+    uint8_t       response3[hydro_kx_RESPONSE3BYTES],
+    uint8_t       peer_static_pk[hydro_kx_PUBLICKEYBYTES],
+    const uint8_t response2[hydro_kx_RESPONSE2BYTES],
+    const uint8_t psk[hydro_kx_PSKBYTES], const hydro_kx_keypair *static_kp);
+```
+
+The `hydro_kx_xx_3()` function has to be called by the client after having received the first packet from the server, `response2`.
+
+It validates the response, computes a session key and puts it into `kp`.
+
+`kp->tx` (`hydro_kx_SESSIONKEYBYTES` bytes long) is a key that the client can use in order to encrypt data sent to the server, and `kp->rx` (`hydro_kx_SESSIONKEYBYTES` bytes long) is a key that can be used in the opposite direction.
+
+`peer_static_pk` can be `NULL`, but if it is not, the function will use it to store a copy of the server's public key.
+The client can then decide to drop the connection if it doesn't match an expected key.
+
+The function puts the response to send to the server into `response3`.
+
+It returns `0` on success and `-1` is the received packet doesn't appear to be valid.
+
+`kp` contains the final session key at this point. Payload can already be sent by the client without waiting for the server to compute the session keys on its end.
+
+```c
+int hydro_kx_xx_4(hydro_kx_state *state, hydro_kx_session_keypair *kp,
+    uint8_t       peer_static_pk[hydro_kx_PUBLICKEYBYTES],
+    const uint8_t response3[hydro_kx_RESPONSE3BYTES],
+    const uint8_t psk[hydro_kx_PSKBYTES]);
+```
+
+The `hydro_kx_xx_4()` function has to be called by the server after having received `response3` from the server.
+
+It validates the response, computes the session key (identical to the one computed by the client) and puts it into `kp`.
+
+`kp->tx` (`hydro_kx_SESSIONKEYBYTES` bytes long) is a key that the server can use in order to encrypt data sent to the client, and `kp->rx` (`hydro_kx_SESSIONKEYBYTES` bytes long) is a key that can be used in the opposite direction.
+
+`peer_static_pk` can be `NULL`, but if it is not, the function will use it to store a copy of the client's public key.
+The client can then decide to drop the connection if it doesn't match an expected key.
