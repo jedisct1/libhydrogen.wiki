@@ -24,22 +24,24 @@ uint8_t response1[hydro_dh_RESPONSE1BYTES];
 hydro_dh_xx_1(&st_client, response1, NULL);
 ```
 
-Server: process the initial request from the client:
+Server: process the initial request from the client
 ```c
 hydro_dh_state st_server;
 uint8_t response2[hydro_dh_RESPONSE2BYTES];
 
-if (hydro_dh_xx_2(&st_server, response2, response1, NULL, &server_static_kp) != 0) {
+if (hydro_dh_xx_2(&st_server, response2, response1, NULL,
+                  &server_static_kp) != 0) {
   // abort
 }
 ```
 
-Client: process the server response and compute the session keys:
+Client: process the server response and compute the session keys
 ```c
 hydro_dh_session_keypair session_kp;
 uint8_t response3[hydro_dh_RESPONSE3BYTES];
 
-if (hydro_dh_xx_3(&st_client, &session_kp, response3, NULL, response2, NULL, &client_static_kp) != 0) {
+if (hydro_dh_xx_3(&st_client, &session_kp, response3, NULL, response2, NULL,
+                  &client_static_kp) != 0) {
   // abort
 }
 // Done! session_kp.tx is the key for sending data to the server,
