@@ -48,7 +48,7 @@ Server: process the client response and compute the session keys:
 ```c
 hydro_kx_session_keypair session_kp;
 
-if (hydro_kx_xx_4(&st_server, &kp_server, NULL, response3, NULL) != 0) {
+if (hydro_kx_xx_4(&st_server, &session_kp, NULL, response3, NULL) != 0) {
   // abort
 }
 // Done! session_kp.tx is the key for sending data to the client,
