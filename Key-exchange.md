@@ -75,7 +75,7 @@ This API is designed for online protocols, and requires two round trips:
 
 Two sessions keys are eventually computed. The former can be used to encrypt data sent from the client to the server, the later can be used in the other direction.
 
-The underlying protocol is based on the [Noise](http://noiseprotocol.org/) specification.
+The underlying protocol is based on the [Noise](http://noiseprotocol.org/) (`Noise_XX` pattern) specification.
 
 ## Usage
 
@@ -133,6 +133,8 @@ int hydro_kx_xx_3(hydro_kx_state *state, hydro_kx_session_keypair *kp,
 The `hydro_kx_xx_3()` function has to be called by the client after having received the first packet from the server, `response2`.
 
 It validates the response, computes a session key and puts it into `kp`.
+
+The client can send a dummy static public key if authentication is not required.
 
 `kp->tx` (`hydro_kx_SESSIONKEYBYTES` bytes long) is a key that the client can use in order to encrypt data sent to the server, and `kp->rx` (`hydro_kx_SESSIONKEYBYTES` bytes long) is a key that can be used in the opposite direction.
 
