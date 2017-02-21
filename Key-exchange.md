@@ -27,8 +27,7 @@ Server: process the initial request from the client
 ```c
 hydro_kx_state st_server;
 
-if (hydro_kx_xx_2(&st_server, response2, response1, NULL,
-                  &server_static_kp) != 0) {
+if (hydro_kx_xx_2(&st_server, response2, response1, NULL, &server_static_kp) != 0) {
   // abort
 }
 ```
@@ -66,13 +65,13 @@ uint8_t response3[hydro_kx_RESPONSE3BYTES];
 
 ## Purpose
 
-Using this API, a client and a server can securely exchange ephemeral session keys.
+Using this API, a client and a server can securely generate and exchange session keys.
 
 This API is designed for online protocols, and requires two round trips:
 - The initiator (client) sends a key exchange request.
 - The listener (server) receives the request, validates it, and sends a response to the client.
 - The client validates the response, compute the session keys, and sends a last packet to the server. The client learns the server public key as well, and can drop the connection if it doesn't match an expected public key.
-- The server use this packet and previous data in order to compute the same session keys. The server learns the client public key as well, and can drop the connection if needed.
+- The server use this packet and previous data in order to compute the same session keys. The server learns the client public key as well.
 
 Two sessions keys are eventually computed. The former can be used to encrypt data sent from the client to the server, the later can be used in the other direction.
 
