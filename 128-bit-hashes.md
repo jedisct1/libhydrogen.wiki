@@ -1,18 +1,6 @@
 # 128-bit hashes
 
-## Single-part example without a key
-
-```c
-#define CONTEXT "Examples"
-#define MESSAGE "Arbitrary data to hash"
-#define MESSAGE_LEN 22
-
-uint8_t hash[hydro_hash128_BYTES];
-
-hydro_hash128_hash(hash, MESSAGE, MESSAGE_LEN, CONTEXT, NULL, 0);
-```
-
-## Single-part example with a key
+## Single-part example
 
 ```c
 #define CONTEXT "Examples"
@@ -27,7 +15,7 @@ hydro_hash128_keygen(key);
 hydro_hash128_hash(hash, MESSAGE, MESSAGE_LEN, CONTEXT, key);
 ```
 
-## Multi-part example with a key
+## Multi-part example
 
 ```c
 #define CONTEXT "Examples"
@@ -78,9 +66,7 @@ int hydro_hash128_hash(uint8_t out[hydro_hash128_BYTES], const void *in_,
 
 The `hydro_hash128_hash()` function puts a fingerprint of the message `in_` whose length is `inlen` bytes into `out`.
 
-`key` can be `NULL`. In this case, a message will always have the same fingerprint, similar to the `MD5` or `SHA-1` functions for which `hydro_hash128()` is a faster and more secure alternative.
-
-But a key can also be specified. A message will always have the same fingerprint for a given key, but different keys used to hash the same message are very likely to produce distinct fingerprints.
+A key is required. A message will always have the same fingerprint for a given key, but different keys used to hash the same message are very likely to produce distinct fingerprints.
 
 ```c
 int hydro_hash128_init(hydro_hash128_state *state,
