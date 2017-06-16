@@ -19,4 +19,4 @@ Non-goals:
 
 # Warning
 
-This is a work in progress. The library is still a moving target, and the documentation is still being written.
+This is a work in progress.
