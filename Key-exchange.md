@@ -197,9 +197,3 @@ typedef struct hydro_kx_state {
   ...
 } hydro_kx_state;
 ```
-
-## Algorithms
-
-- Key derivation, MAC: BLAKE2X
-- Encryption: ChaCha20
-- Diffie-Hellman function: X25519
