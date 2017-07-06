@@ -2,7 +2,6 @@
 * [[Installation|Installation]]
 * [[Contexts|Contexts]]
 * [[Random numbers|Random numbers]]
-* [[128-bit hashes|128-bit hashes]]
 * [[Generic hashing|Generic hashing]]
 * [[Key derivation|Key derivation]]
 * [[Secret-key encryption|Secret-key encryption]]
