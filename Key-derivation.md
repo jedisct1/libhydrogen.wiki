@@ -51,13 +51,6 @@ The `hydro_kdf_derive_from_key()` function derives a `subkey_id`-th subkey `subk
 #define hydro_kdf_BYTES_MIN 16
 ```
 
-## Algorithm
-
-```
-H = BLAKE2S if subkey_len <= 32, BLAKE2XS if subkey_len > 32
-subkey = H(k=key, m={}, salt=subkey_id)
-``` 
-
 ## Notes
 
 This function requires a high-entropy master key. It is not suitable for deriving keys from a password.
