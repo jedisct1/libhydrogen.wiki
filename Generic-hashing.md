@@ -46,7 +46,7 @@ hydro_hash_state state;
 
 hydro_hash_keygen(key, sizeof key);
 
-hydro_hash_init(&state, CONTEXT, key, sizeof key, sizeof hash);
+hydro_hash_init(&state, CONTEXT, key, sizeof key);
 
 hydro_hash_update(&state, MESSAGE_PART1, MESSAGE_PART1_LEN);
 hydro_hash_update(&state, MESSAGE_PART2, MESSAGE_PART2_LEN);
@@ -97,8 +97,7 @@ However, the key size can by any value between `hydro_hash_KEYBYTES_MIN` (includ
 
 ```c
 int hydro_hash_init(hydro_hash_state *state,
-    const char ctx[hydro_hash_CONTEXTBYTES], const uint8_t *key, size_t key_len,
-    size_t out_len);
+    const char ctx[hydro_hash_CONTEXTBYTES], const uint8_t *key, size_t key_len);
 
 int hydro_hash_update(hydro_hash_state *state, const void *in_, size_t in_len);
 
@@ -107,7 +106,7 @@ int hydro_hash_final(hydro_hash_state *state, uint8_t *out, size_t out_len);
 
 The message doesn't have to be provided as a single chunk. The `hash` operation also supports a streaming API.
 
-The `hydro_hash_init()` function initializes a state `state` with a key `key` (that can be `NULL`) of length `keylen` bytes, in order to eventually produce `outlen` bytes of output.
+The `hydro_hash_init()` function initializes a state `state` with a key `key` (that can be `NULL`), in order to eventually produce `outlen` bytes of output.
 
 Each chunk of the complete message can then be sequentially processed by calling `hydro_hash_update()`, providing the previously initialized state `state`, a pointer to the chunk `in_` and the length of the chunk in bytes, `inlen`.
 
@@ -133,14 +132,7 @@ This alternative API is especially useful to process very large files and data s
 
 - `hydro_hash_state`
 
-## Algorithm details
-
-- BLAKE2S for output sizes <= 32 bytes
-- BLAKE2XS for output sizes > 32 bytes
-
 ## Notes
-
-BLAKE2 is a secure hash function that is as strong as SHA-3 but faster than SHA-1 and MD5.
 
 Unlike MD5, SHA-1 and SHA-256, this function is safe against hash length extension attacks.
 
