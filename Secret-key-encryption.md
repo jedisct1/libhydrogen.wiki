@@ -80,3 +80,10 @@ If the authentication tag doesn't appear to be valid for these parameters, the f
 #define hydro_secretbox_HEADERBYTES (20 + 16)
 #define hydro_secretbox_KEYBYTES 32
 ```
+
+## Algorithm
+
+The construction is similar to the nonce misuse-resistant version of the NORX v3.0 AEAD construction, with the following differences:
+- The header includes all the metadata, including the nonce
+- Gimli is the permutation function
+- Since this API doesn't delegate nonce generation to users, the synthetic nonce used for encryption is returned instead of the random nonce used to compute it.
