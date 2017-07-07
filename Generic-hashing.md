@@ -137,3 +137,19 @@ This alternative API is especially useful to process very large files and data s
 Unlike MD5, SHA-1 and SHA-256, this function is safe against hash length extension attacks.
 
 However, this API is not suitable for hashing passwords.
+
+## Algorithm
+
+The construction used for generic hashing is similar to the NIST SP 800-185 KMAC construction, leveraging the Gimli hash function instead of cSHAKE.
+
+```
+H(pad(str_enc("kmac") || str_enc(context)) || pad(str_enc(k)) ||
+  msg || right_enc(msg_len) || 0x00)
+```
+
+We also define a variant that extends KMAC to include a 64 bit tweak, currently used for key derivation:
+
+```
+H(pad(str_enc("tmac") || str_enc(context)) || pad(str_enc(k)) ||
+  pad(right_enc(tweak)) || msg || right_enc(msg_len) || 0x00)
+```
