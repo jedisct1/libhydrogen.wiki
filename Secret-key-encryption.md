@@ -48,7 +48,7 @@ It puts the ciphertext whose length is `hydro_secretbox_HEADERBYTES + mlen` into
 
 The header includes an automatically-generated 160-bit nonce as well as a 128-bit authentication tag.
 
-The nonce is computed using the output of the random numbers generator and a keyed hash of the message.
+A nonce doesn't have to be provided: it is automatically computed using the output of the PRNG and a keyed hash of the message and its metadata. This prevents catastrophic failures even if the PRNG cannot be trusted. 
 
 `msg_id` is an optional message tag. For example, if 3 messages are sent to the same recipient using the same key, these messages can sequentially use `0`, `1` and `2` as identifiers.
 
