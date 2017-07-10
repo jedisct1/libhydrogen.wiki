@@ -73,12 +73,52 @@ If the authentication tag can be verified using these parameters, the function s
 
 If the authentication tag doesn't appear to be valid for these parameters, the function returns `-1`.
 
+## Probes
+
+In the decryption function, the whole ciphertext has to be processed before the authentication tag can be verified. Attackers can thus send large, invalid ciphertexts that will consume CPU resources before being eventually be rejected.
+
+Probes can help mitigate this. A probe is a 128-bit value computed from the MAC and a secret key, that can be quickly verified before decrypting the actual ciphertext if the probe happens to pass verification.
+
+- The sender sends the probe, along with the ciphertext
+- The recipient reads the probe, verifies it. If it doesn't pass, the ciphertext can be ignored.
+- If it does pass, the recipient can then decrypt the ciphertext, whose MAC will still be verified.
+
+Probes do not replace MACs. They introduce a small overhead and they are just an initial barrier, only useful for online protocols, on servers accepting potentially large, untrusted messages. They do not protect against MITM attacks. However, they help against blind attackers flooding servers with large, invalid ciphertexts.
+
+Only the first `hydro_secretbox_HEADERBYTES` bytes of the ciphertext are required to create and verify a probe. A recipient can thus choose to only receive the first bytes of the ciphertext before downloading the rest if the probe verification passes.
+
+```c
+void
+hydro_secretbox_probe_create(uint8_t probe[hydro_secretbox_PROBEBYTES],
+                             const uint8_t *c, size_t c_len,
+                             const char    ctx[hydro_secretbox_CONTEXTBYTES],
+                             const uint8_t key[hydro_secretbox_KEYBYTES]);
+```
+
+The `hydro_secretbox_probe_create()` function computes a probe for the ciphertext `c` whose length is `c_len`, using the context `ctx` and a shared secret key `key`.
+
+The probe is put into `probe` whose size is `hydro_secretbox_PROBEBYTES` bytes.
+
+```c
+int
+hydro_secretbox_probe_verify(const uint8_t probe[hydro_secretbox_PROBEBYTES],
+                             const uint8_t *c, size_t c_len,
+                             const char    ctx[hydro_secretbox_CONTEXTBYTES],
+                             const uint8_t key[hydro_secretbox_KEYBYTES])
+            __attribute__((warn_unused_result));
+```
+
+The `hydro_secretbox_probe_verify()` function verifies that a received probe `probe` is valid for the ciphertext `c` whose length is `c_len`, using the context `ctx` and the shared secret key that was used to initially compute the probe, `key`.
+
+It returns `0` on success, and `-1` if the probe didn't pass the verification.
+
 ## Constants
 
 ```c
 #define hydro_secretbox_CONTEXTBYTES 8
 #define hydro_secretbox_HEADERBYTES (20 + 16)
 #define hydro_secretbox_KEYBYTES 32
+#define hydro_secretbox_PROBEBYTES 16
 ```
 
 ## Algorithm
