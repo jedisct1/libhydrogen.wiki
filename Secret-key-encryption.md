@@ -77,7 +77,7 @@ If the authentication tag doesn't appear to be valid for these parameters, the f
 
 In the decryption function, the whole ciphertext has to be processed before the authentication tag can be verified. Attackers can thus send large, invalid ciphertexts that will consume CPU resources before being eventually be rejected.
 
-Probes can help mitigate this. A probe is a 128-bit value computed from the MAC and a secret key, that can be quickly verified before decrypting the actual ciphertext if the probe happens to pass verification.
+Probes can help mitigate this. A probe is a 128-bit value computed from the MAC and a secret key, that can be quickly verified before decrypting the actual ciphertext if the probe happens to pass verification. The key can be the same as the one used for encryption.
 
 - The sender sends the probe, along with the ciphertext
 - The recipient reads the probe, verifies it. If it doesn't pass, the ciphertext can be ignored.
