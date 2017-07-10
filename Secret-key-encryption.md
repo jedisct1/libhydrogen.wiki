@@ -108,7 +108,7 @@ hydro_secretbox_probe_verify(const uint8_t probe[hydro_secretbox_PROBEBYTES],
             __attribute__((warn_unused_result));
 ```
 
-The `hydro_secretbox_probe_verify()` function verifies that a received probe `probe` is valid for the ciphertext `c` whose length is `c_len`, using the context `ctx` and the shared secret key that was used to initially compute the probe, `key`.
+The `hydro_secretbox_probe_verify()` function verifies that a received probe `probe` is valid for the ciphertext `c` whose length is `c_len`, using the context `ctx` and the shared secret key `key` that was initially used to compute the probe.
 
 It returns `0` on success, and `-1` if the probe didn't pass verification.
 
