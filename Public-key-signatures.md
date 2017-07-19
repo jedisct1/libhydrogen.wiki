@@ -153,11 +153,6 @@ typedef struct hydro_sign_keypair {
 } hydro_sign_keypair;
 ```
 
-## Algorithms
-
-- BLAKE2S
-- X25519
-
 ## Notes
 
 The nonces are non-deterministic. They are computed using the output of the CSPRNG as well as a hash of the message to be signed.
