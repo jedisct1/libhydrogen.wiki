@@ -4,7 +4,7 @@
 ```c
 uint32_t r_uint32 = randombytes_random();
 
-uint32_t r_in_0_to_99 = randombytes_uniform(0, 100);
+uint32_t r_in_0_to_99 = randombytes_uniform(100);
 
 uint8_t buf[32];
 randombytes_buf(buf, sizeof buf);
