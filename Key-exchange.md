@@ -11,7 +11,7 @@ hydro_kx_keygen(&client_static_kp);
 
 Server: generate a long-term key pair
 ```c
-hydro_kx_keypair client_static_kp;
+hydro_kx_keypair server_static_kp;
 
 hydro_kx_keygen(&server_static_kp);
 ```
@@ -156,7 +156,7 @@ int hydro_kx_xx_4(hydro_kx_state *state, hydro_kx_session_keypair *kp,
     const uint8_t psk[hydro_kx_PSKBYTES]);
 ```
 
-The `hydro_kx_xx_4()` function has to be called by the server after having received `response3` from the server.
+The `hydro_kx_xx_4()` function has to be called by the server after having received `response3` from the client.
 
 It validates the response, computes the session key (identical to the one computed by the client) and puts it into `kp`.
 
