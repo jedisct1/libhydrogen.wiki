@@ -163,7 +163,7 @@ It validates the response, computes the session key (identical to the one comput
 `kp->tx` (`hydro_kx_SESSIONKEYBYTES` bytes) is a key that the server can use in order to encrypt data sent to the client, and `kp->rx` (`hydro_kx_SESSIONKEYBYTES` bytes) is a key that can be used in the opposite direction.
 
 `peer_static_pk` can be `NULL`, but if it is not, the function will use it to store a copy of the client's public key.
-The client can then decide to drop the connection if it doesn't match an expected key.
+The server can then decide to drop the connection if it doesn't match an expected key.
 
 The function returns `0` on success and `-1` is the received packet doesn't appear to be valid.
 
