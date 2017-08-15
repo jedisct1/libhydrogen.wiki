@@ -13,10 +13,10 @@ hydro_sign_keygen(&key_pair);
 uint8_t signature[hydro_sign_BYTES];
 
 /* Sign the message using the secret key */
-hydro_sign_create(signature, MESSAGE, MESSAGE_LEN, CONTEXT, sk);
+hydro_sign_create(signature, MESSAGE, MESSAGE_LEN, CONTEXT, key_pair.sk);
 
 /* Verify the signature using the public key */
-if (hydro_sign_verify(signature, MESSAGE, MESSAGE_LEN, CONTEXT, pk) != 0) {
+if (hydro_sign_verify(signature, MESSAGE, MESSAGE_LEN, CONTEXT, key_pair.pk) != 0) {
     /* forged */
 }
 ```
@@ -40,13 +40,13 @@ hydro_sign_state st;
 hydro_sign_init(&st, CONTEXT);
 hydro_sign_update(&st, MESSAGE_PART1, MESSAGE_PART1_LEN);
 hydro_sign_update(&st, MESSAGE_PART2, MESSAGE_PART2_LEN);
-hydro_sign_final_create(&st, signature, key_pair->sk);
+hydro_sign_final_create(&st, signature, key_pair.sk);
 
 /* Verify the signature using the public key */
 hydro_sign_init(&st, CONTEXT);
 hydro_sign_update(&st, MESSAGE_PART1, MESSAGE_PART1_LEN);
 hydro_sign_update(&st, MESSAGE_PART2, MESSAGE_PART2_LEN);
-if (hydro_sign_final_verify(&st, signature, key_pair->pk) != 0) {
+if (hydro_sign_final_verify(&st, signature, key_pair.pk) != 0) {
     /* forged */
 }
 ```
