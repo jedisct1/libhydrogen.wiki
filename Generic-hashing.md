@@ -85,7 +85,7 @@ The minimum recommended output size is `hydro_hash_BYTES`. This size makes it pr
 
 But for specific use cases, the size can be any value between `hydro_hash_BYTES_MIN` (included) and `hydro_hash_BYTES_MAX` (included).
 
-`key` can be `NULL` and `keylen` can be `0`. In this case, a message will always have the same fingerprint, similar to the `MD5` or `SHA-1` functions for which `hydro_hash()` is a faster and more secure alternative.
+`key` can be `NULL` and `keylen` can be `0`. In this case, a message will always have the same fingerprint, similar to the `MD5` or `SHA-1` functions for which `hydro_hash_hash()` is a faster and more secure alternative.
 
 But a key can also be specified. A message will always have the same fingerprint for a given key, but different keys used to hash the same message are very likely to produce distinct fingerprints.
 
