@@ -83,3 +83,18 @@ Although not implemented yet, the storage format supports reencryption and algor
 
 The `hydro_pwhash_keygen()` function creates a new master key. This operation is usually performed offline.
 
+```c
+int hydro_pwhash_deterministic(
+    uint8_t *h, size_t h_len, const char *passwd, size_t passwd_len,
+    const char    ctx[hydro_pwhash_CONTEXTBYTES],
+    const uint8_t master_key[hydro_pwhash_MASTERKEYBYTES], uint64_t opslimit,
+    size_t memlimit, uint8_t threads);
+```
+
+The `hydro_pwhash_deterministic()` function derives a deterministic high-entropy key of any length (`h_len` bytes) from a password `passwd` of length `passwd_len` bytes, a context `ctx`, a master key `master_key` and a set of parameters for the hash function:
+
+* `opslimit` is the number of iterations. The highest the number, the slowest the function will be, and the more secure the end result will be against brute-force attacks. This should be adjusted according to the hardware, and to the runtime constraints.
+* `memlimit` is the maximum amount of memory to use. The current function use a fixed amount of memory, and ignores this parameter. It can be unconditionally set to `0`.
+* `threads` is the number of threads. The current function ignores this parameter. It can be unconditionally set to `1`.
+
+The resulting key is put into `h`.
