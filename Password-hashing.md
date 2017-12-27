@@ -23,12 +23,18 @@ hydro_pwhash_deterministic(derived_key, sizeof derived_key, PASSWORD, PASSWORD_L
 ### Example: create a representative of the password, for database storage
 ```c
 uint8_t stored[hydro_pwhash_STOREDBYTES];
-hydro_pwhash_create(stored, PASSWORD, PASSWORD_LEN, master_key, OPSLIMIT, MEMLIMIT, THREADS);
+hydro_pwhash_create(stored, PASSWORD, PASSWORD_LEN, master_key,
+                    OPSLIMIT, MEMLIMIT, THREADS);
 ```
 
 ### Example: verify a password
 ```c
-if (hydro_pwhash_verify(stored, PASSWORD, PASSWORD_LEN, master_key, OPSLIMIT, MEMLIMIT, THREADS) != 0) {
+#define OPSLIMIT_MAX 50000
+#define MEMLIMIT_MAX 0
+#define THREADS_MAX  1
+
+if (hydro_pwhash_verify(stored, PASSWORD, PASSWORD_LEN, master_key,
+                        OPSLIMIT_MAX, MEMLIMIT_MAX, THREADS_MAX) != 0) {
   /* incorrect password */
 }
 ```
@@ -37,7 +43,8 @@ if (hydro_pwhash_verify(stored, PASSWORD, PASSWORD_LEN, master_key, OPSLIMIT, ME
 ```c
 uint8_t derived_key[32];
 if (hydro_pwhash_derive_static_key(derived_key, sizeof derived_key,
-        stored, PASSWORD, PASSWORD_LEN, master_key, OPSLIMIT, MEMLIMIT, THREADS) != 0) {
+        stored, PASSWORD, PASSWORD_LEN, master_key,
+        OPSLIMIT_MAX, MEMLIMIT_MAX, THREADS_MAX) != 0) {
   /* incorrect password */
 } else {
   /* password verification passed; derived_key contains a derived key */
