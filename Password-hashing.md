@@ -98,3 +98,19 @@ The `hydro_pwhash_deterministic()` function derives a deterministic high-entropy
 * `threads` is the number of threads. The current function ignores this parameter. It can be unconditionally set to `1`.
 
 The resulting key is put into `h`.
+
+This function can be used to derive a key from a password if no other information has been stored. For example, it can be used to encrypt/decrypt a file using nothing but a password.
+
+```c
+int hydro_pwhash_create(uint8_t     stored[hydro_pwhash_STOREDBYTES],
+                        const char *passwd, size_t passwd_len,
+                        const uint8_t master_key[hydro_pwhash_MASTERKEYBYTES],
+                        uint64_t opslimit, size_t memlimit, uint8_t threads);
+```
+
+The `hydro_pwhash_create()` function computes a fixed-length (`hydro_pwhash_STOREDBYTES` bytes), hashed, encrypted representative of the password `passwd` of length ``passwd_len`, that can be safely stored in a database.
+
+This representative can be used to later check if a user provided password is likely to be the original one, without ever storing the password in the database.
+
+The function encrypts and authenticates the representative and the parameters using the master key `master_key`. All passwords can safely be encrypted using the same, long-term master key. Applications can also choose to derive `master_key` from a master-master key, and a unique user identifier.
+
