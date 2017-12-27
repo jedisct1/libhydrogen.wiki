@@ -7,4 +7,5 @@
 * [[Secret-key encryption|Secret-key encryption]]
 * [[Public-key signatures|Public-key signatures]]
 * [[Key exchange|Key exchange]]
+* [[Password hashing|Password hashing]]
 * [[Helpers|Helpers]]
