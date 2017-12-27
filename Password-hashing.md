@@ -85,10 +85,11 @@ The `hydro_pwhash_keygen()` function creates a new master key. This operation is
 
 ```c
 int hydro_pwhash_deterministic(
-    uint8_t *h, size_t h_len, const char *passwd, size_t passwd_len,
+    uint8_t      *h,      size_t h_len,
+    const char   *passwd, size_t passwd_len,
     const char    ctx[hydro_pwhash_CONTEXTBYTES],
-    const uint8_t master_key[hydro_pwhash_MASTERKEYBYTES], uint64_t opslimit,
-    size_t memlimit, uint8_t threads);
+    const uint8_t master_key[hydro_pwhash_MASTERKEYBYTES],
+    uint64_t opslimit, size_t memlimit, uint8_t threads);
 ```
 
 The `hydro_pwhash_deterministic()` function derives a deterministic high-entropy key of any length (`h_len` bytes) from a password `passwd` of length `passwd_len` bytes, a context `ctx`, a master key `master_key` and a set of parameters for the hash function:
@@ -102,8 +103,8 @@ The resulting key is put into `h`.
 This function can be used to derive a key from a password if no other information has been stored. For example, it can be used to encrypt/decrypt a file using nothing but a password.
 
 ```c
-int hydro_pwhash_create(uint8_t     stored[hydro_pwhash_STOREDBYTES],
-                        const char *passwd, size_t passwd_len,
+int hydro_pwhash_create(uint8_t       stored[hydro_pwhash_STOREDBYTES],
+                        const char   *passwd, size_t passwd_len,
                         const uint8_t master_key[hydro_pwhash_MASTERKEYBYTES],
                         uint64_t opslimit, size_t memlimit, uint8_t threads);
 ```
@@ -119,11 +120,10 @@ The representative includes `opslimit`, `memlimit` and `threads`: these don't ha
 Note that the representative is not a string: this is binary data, that must be stored as a blob in a database, or encoded as a string (for example as a hex value or using a safe base64 variant).
 
 ```c
-int hydro_pwhash_verify(const uint8_t stored[hydro_pwhash_STOREDBYTES],
-                        const char *passwd, size_t passwd_len,
-                        const uint8_t master_key[hydro_pwhash_MASTERKEYBYTES],
-                        uint64_t opslimit_max, size_t memlimit_max,
-                        uint8_t threads_max);
+int hydro_pwhash_verify(const uint8_t  stored[hydro_pwhash_STOREDBYTES],
+                        const char    *passwd, size_t passwd_len,
+                        const uint8_t  master_key[hydro_pwhash_MASTERKEYBYTES],
+                        uint64_t opslimit_max, size_t memlimit_max, uint8_t threads_max);
 ```
 
 The `hydro_pwhash_verify()` function verifies that the password `passwd` of length `passwd_len` bytes is valid for the stored representative `stored`, decrypted using `master_key`.
@@ -138,10 +138,11 @@ If the password doesn't appear to be valid for the stored representative, the fu
 
 ```c
 int hydro_pwhash_derive_static_key(
-    uint8_t *static_key, size_t static_key_len,
-    const uint8_t stored[hydro_pwhash_STOREDBYTES], const char *passwd,
-    size_t passwd_len, const char ctx[hydro_pwhash_CONTEXTBYTES],
-    const uint8_t master_key[hydro_pwhash_MASTERKEYBYTES],
+    uint8_t       *static_key, size_t static_key_len,
+    const uint8_t  stored[hydro_pwhash_STOREDBYTES],
+    const char    *passwd,     size_t passwd_len,
+    const char     ctx[hydro_pwhash_CONTEXTBYTES],
+    const uint8_t  master_key[hydro_pwhash_MASTERKEYBYTES],
     uint64_t opslimit_max, size_t memlimit_max, uint8_t threads_max);
 ```
 
