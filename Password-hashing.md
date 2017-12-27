@@ -50,3 +50,36 @@ if (hydro_pwhash_derive_static_key(
   /* password verification passed; derived_key contains a derived key */
 }
 ```
+
+## Purpose
+
+Secret keys used to encrypt or sign confidential data have to be chosen from a very large keyspace.
+
+However, passwords are usually short, human-generated strings, making dictionary attacks practical.
+
+Password hashing functions derive a high-entropy secret key of any size from a password.
+
+* The generated key will have the size defined by the application, no matter what the password length is.
+* The same password hashed with same parameters will always produce the same output.
+* The function deriving a key from a password is CPU intensive, to mitigate brute-force attacks by requiring a significant effort to verify each password.
+
+Common use cases:
+
+* Password storage, or rather: storing what it takes to verify a password without having to store the actual password.
+* Deriving a secret key from a password, for example for disk encryption.
+
+## Usage
+```c
+void hydro_pwhash_keygen(uint8_t master_key[hydro_pwhash_MASTERKEYBYTES]);
+```
+
+libhydrogen's password hashing API requires a master key. The main purpose of this key is to encrypt all hashed passwords, along with their parameters.
+
+Hashed passwords and master keys should be stored in different places: hashed passwords are typically stored in a database, whereas the master key can be statically loaded or hardcoded in the application.
+
+If the database ever gets breached, the list of hashed passwords will be completely useless without the master password.
+
+Although not implemented yet, the storage format supports reencryption and algorithm upgrades.
+
+The `hydro_pwhash_keygen()` function creates a new master key. This operation is usually performed offline.
+
