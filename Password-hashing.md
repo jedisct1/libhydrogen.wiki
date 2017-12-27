@@ -42,9 +42,9 @@ if (hydro_pwhash_verify(stored, PASSWORD, PASSWORD_LEN, master_key,
 ### Example: generate a high-entropy, deterministic key from a stored password
 ```c
 uint8_t derived_key[32];
-if (hydro_pwhash_derive_static_key(derived_key, sizeof derived_key,
-        stored, PASSWORD, PASSWORD_LEN, master_key,
-        OPSLIMIT_MAX, MEMLIMIT_MAX, THREADS_MAX) != 0) {
+if (hydro_pwhash_derive_static_key(
+      derived_key, sizeof derived_key, stored, PASSWORD, PASSWORD_LEN,
+      master_key, OPSLIMIT_MAX, MEMLIMIT_MAX, THREADS_MAX) != 0) {
   /* incorrect password */
 } else {
   /* password verification passed; derived_key contains a derived key */
