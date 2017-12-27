@@ -114,3 +114,38 @@ This representative can be used to later check if a user provided password is li
 
 The function encrypts and authenticates the representative and the parameters using the master key `master_key`. All passwords can safely be encrypted using the same, long-term master key. Applications can also choose to derive `master_key` from a master-master key, and a unique user identifier.
 
+The representative includes `opslimit`, `memlimit` and `threads`: these don't have to be stored separately.
+
+Note that the representative is not a string: this is binary data, that must be stored as a blob in a database, or encoded as a string (for example as a hex value or using a safe base64 variant).
+
+```c
+int hydro_pwhash_verify(const uint8_t stored[hydro_pwhash_STOREDBYTES],
+                        const char *passwd, size_t passwd_len,
+                        const uint8_t master_key[hydro_pwhash_MASTERKEYBYTES],
+                        uint64_t opslimit_max, size_t memlimit_max,
+                        uint8_t threads_max);
+```
+
+The `hydro_pwhash_verify()` function verifies that the password `passwd` of length `passwd_len` bytes is valid for the stored representative `stored`, decrypted using `master_key`.
+
+`opslimit_max`, `memlimit_max` and `threads_max` are maximum values, designed to prevent DoS attacks against applications if the input is untrusted. They should be set to the maximum values ever used in the `hydro_pwhash_create()` function.
+
+If the encoded parameters in the representative exceed these values, the function returns `-1`.
+
+If the representative cannot be decrypted, the function returns `-1` without even trying to hash the password.
+
+If the password doesn't appear to be valid for the stored representative, the function returns `-1`. If the passwords passes all the checks, the function returns `0`.
+
+```c
+int hydro_pwhash_derive_static_key(
+    uint8_t *static_key, size_t static_key_len,
+    const uint8_t stored[hydro_pwhash_STOREDBYTES], const char *passwd,
+    size_t passwd_len, const char ctx[hydro_pwhash_CONTEXTBYTES],
+    const uint8_t master_key[hydro_pwhash_MASTERKEYBYTES],
+    uint64_t opslimit_max, size_t memlimit_max, uint8_t threads_max);
+```
+
+The `hydro_pwhash_derive_static_key()` function verifies that `password` is valid for the given parameters. If this is the case, it fill `static_key` with `static_key_len` bytes derived from the representative, and returns `0`.
+If the password doesn't match what was stored, the function returns `-1`.
+
+This function can be used to derive a deterministic, high-entropy key from a password *and* user-specific data stored in a database.
