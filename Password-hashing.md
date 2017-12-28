@@ -150,3 +150,11 @@ The `hydro_pwhash_derive_static_key()` function verifies that `password` is vali
 If the password doesn't match what was stored, the function returns `-1`.
 
 This function can be used to derive a deterministic, high-entropy key from a password *and* user-specific data stored in a database.
+
+## Constants
+
+```c
+#define hydro_pwhash_CONTEXTBYTES 8
+#define hydro_pwhash_MASTERKEYBYTES 32
+#define hydro_pwhash_STOREDBYTES 128
+```
