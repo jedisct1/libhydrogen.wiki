@@ -9,3 +9,4 @@
 * [[Key exchange|Key exchange]]
 * [[Password hashing|Password hashing]]
 * [[Helpers|Helpers]]
+* [[Bindings for other programming languages|Bindings]]
