@@ -181,3 +181,7 @@ It updates `stored` in-place and returns `0` on success. If the representative c
 #define hydro_pwhash_MASTERKEYBYTES 32
 #define hydro_pwhash_STOREDBYTES 128
 ```
+
+## Note
+
+If multiple clients can simultaneously log in on a shared server, the computation requirements can exhaust the server's resources. In order to mitigate this, passwords can be pre-hashed on the client. A low number of iterations on the server will then be acceptable.
