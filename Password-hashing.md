@@ -80,6 +80,9 @@ Common use cases:
 * Deriving a secret key from a password, for example for disk encryption.
 
 ## Usage
+
+### Master keys
+
 ```c
 void hydro_pwhash_keygen(uint8_t master_key[hydro_pwhash_MASTERKEYBYTES]);
 ```
@@ -93,6 +96,8 @@ If the database ever gets breached, the list of hashed passwords will be complet
 The storage format supports reencryption and algorithm upgrades.
 
 The `hydro_pwhash_keygen()` function creates a new master key. This operation is usually performed offline.
+
+### Deriving a deterministic, high-entropy key from a password
 
 ```c
 int hydro_pwhash_deterministic(
@@ -112,6 +117,8 @@ The `hydro_pwhash_deterministic()` function derives a deterministic high-entropy
 The resulting key is put into `h`.
 
 This function can be used to derive a key from a password if no other information has been stored. For example, it can be used to encrypt/decrypt a file using nothing but a password.
+
+### Storing and verifying passwords
 
 ```c
 int hydro_pwhash_create(uint8_t       stored[hydro_pwhash_STOREDBYTES],
@@ -147,6 +154,8 @@ If the representative cannot be decrypted, the function returns `-1` without eve
 
 If the password doesn't appear to be valid for the stored representative, the function returns `-1`. If the password passes all the checks, the function returns `0`.
 
+### Deriving a key from a password and stored data
+
 ```c
 int hydro_pwhash_derive_static_key(
     uint8_t       *static_key, size_t static_key_len,
@@ -162,6 +171,8 @@ The `hydro_pwhash_derive_static_key()` function verifies that `password` is vali
 If the password doesn't appear to be valid for what was stored, the function returns `-1`.
 
 This function can be used to derive a deterministic, high-entropy key from a password *and* user-specific data stored in a database.
+
+### Reencryption
 
 ```c
 int hydro_pwhash_reencrypt(
