@@ -16,7 +16,7 @@ Use MingW with the standard Makefile.
 
 ## Arduino IDE
 
-Review the `Makefile.arduino` file and use the `make package` command to create a `zip` file (requires the `p7zip` tool to be installed) that can be directly imported as a library in the Arduino IDE.
+Review the `Makefile.arduino` file and use the `make -f Makefile.arduino` command to create a `zip` file (requires the `p7zip` tool to be installed) that can be directly imported as a library in the Arduino IDE.
 
 The header file to include in your projects is `<hydrogen.h>`.
 
