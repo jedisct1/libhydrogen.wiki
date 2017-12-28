@@ -53,6 +53,8 @@ if (hydro_pwhash_derive_static_key(
 
 ### Example: reencrypt a stored representative with a new master key
 ```c
+uint8_t new_master_key[hydro_pwhash_MASTERKEYBYTES];
+hydro_pwhash_keygen(new_master_key);
 if (hydro_pwhash_reencrypt(stored, master_key, new_master_key) != 0) {
   /* master key is incorrect */
 } else {
