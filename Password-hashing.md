@@ -39,7 +39,7 @@ if (hydro_pwhash_verify(stored, PASSWORD, PASSWORD_LEN, master_key,
 }
 ```
 
-### Example: generate a high-entropy, deterministic key from a stored password
+### Example: generate a high-entropy, deterministic key from a stored representative
 ```c
 uint8_t derived_key[32];
 if (hydro_pwhash_derive_static_key(
@@ -48,6 +48,15 @@ if (hydro_pwhash_derive_static_key(
   /* incorrect password */
 } else {
   /* password verification passed; derived_key contains a derived key */
+}
+```
+
+### Example: reencrypt a stored representative with a new master key
+```c
+if (hydro_pwhash_reencrypt(stored, master_key, new_master_key) != 0) {
+  /* master key is incorrect */
+} else {
+  /* stored has been reencrypted in-place using the new master key */
 }
 ```
 
@@ -79,7 +88,7 @@ Hashed passwords and master keys should be stored in different places: hashed pa
 
 If the database ever gets breached, the list of hashed passwords will be completely useless without the master password.
 
-Although not implemented yet, the storage format supports reencryption and algorithm upgrades.
+The storage format supports reencryption and algorithm upgrades.
 
 The `hydro_pwhash_keygen()` function creates a new master key. This operation is usually performed offline.
 
@@ -151,6 +160,17 @@ The `hydro_pwhash_derive_static_key()` function verifies that `password` is vali
 If the password doesn't match what was stored, the function returns `-1`.
 
 This function can be used to derive a deterministic, high-entropy key from a password *and* user-specific data stored in a database.
+
+```c
+int hydro_pwhash_reencrypt(
+    uint8_t       stored[hydro_pwhash_STOREDBYTES],
+    const uint8_t master_key[hydro_pwhash_MASTERKEYBYTES],
+    const uint8_t new_master_key[hydro_pwhash_MASTERKEYBYTES]);
+```
+
+The `hydro_pwhash_reencrypt()` function reencrypts a representative `stored` using the current master key `master_key` and a new master key `new_master_key`.
+
+It updates `stored` in-place and returns `0` on success. If the representative couldn't be decrypted using `master_key`, the function returns `-1`. 
 
 ## Constants
 
