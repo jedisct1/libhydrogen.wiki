@@ -120,13 +120,13 @@ int hydro_pwhash_create(uint8_t       stored[hydro_pwhash_STOREDBYTES],
                         uint64_t opslimit, size_t memlimit, uint8_t threads);
 ```
 
-The `hydro_pwhash_create()` function computes a fixed-length (`hydro_pwhash_STOREDBYTES` bytes), hashed, encrypted representative of the password `passwd` of length ``passwd_len`, that can be safely stored in a database.
+The `hydro_pwhash_create()` function computes a fixed-length (`hydro_pwhash_STOREDBYTES` bytes), hashed, encrypted, authenticated representative of the password `passwd` of length ``passwd_len`, that can be safely stored in a database.
 
 This representative can be used to later check if a user provided password is likely to be the original one, without ever storing the password in the database.
 
 The function encrypts and authenticates the representative and the parameters using the master key `master_key`. All passwords can safely be encrypted using the same, long-term master key. Applications can also choose to derive `master_key` from a master-master key, and a unique user identifier.
 
-The representative includes `opslimit`, `memlimit` and `threads`: these don't have to be stored separately.
+The representative includes `opslimit`, `memlimit` and `threads`: these do not have to be stored separately.
 
 Note that the representative is not a string: this is binary data, that must be stored as a blob in a database, or encoded as a string (for example as a hex value or using a safe base64 variant).
 
@@ -145,7 +145,7 @@ If the encoded parameters in the representative exceed these values, the functio
 
 If the representative cannot be decrypted, the function returns `-1` without even trying to hash the password.
 
-If the password doesn't appear to be valid for the stored representative, the function returns `-1`. If the passwords passes all the checks, the function returns `0`.
+If the password doesn't appear to be valid for the stored representative, the function returns `-1`. If the password passes all the checks, the function returns `0`.
 
 ```c
 int hydro_pwhash_derive_static_key(
@@ -159,7 +159,7 @@ int hydro_pwhash_derive_static_key(
 
 The `hydro_pwhash_derive_static_key()` function verifies that `password` is valid for the representative. If this is the case, it fills `static_key` with `static_key_len` bytes derived from that representative, and returns `0`.
 
-If the password doesn't match what was stored, the function returns `-1`.
+If the password doesn't appear to be valid for what was stored, the function returns `-1`.
 
 This function can be used to derive a deterministic, high-entropy key from a password *and* user-specific data stored in a database.
 
