@@ -146,7 +146,8 @@ int hydro_pwhash_derive_static_key(
     uint64_t opslimit_max, size_t memlimit_max, uint8_t threads_max);
 ```
 
-The `hydro_pwhash_derive_static_key()` function verifies that `password` is valid for the given parameters. If this is the case, it fill `static_key` with `static_key_len` bytes derived from the representative, and returns `0`.
+The `hydro_pwhash_derive_static_key()` function verifies that `password` is valid for the representative. If this is the case, it fills `static_key` with `static_key_len` bytes derived from that representative, and returns `0`.
+
 If the password doesn't match what was stored, the function returns `-1`.
 
 This function can be used to derive a deterministic, high-entropy key from a password *and* user-specific data stored in a database.
