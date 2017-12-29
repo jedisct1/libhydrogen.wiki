@@ -62,6 +62,13 @@ if (hydro_pwhash_reencrypt(stored, master_key, new_master_key) != 0) {
 }
 ```
 
+### Example: increase the parameters of an existing hash
+```c
+#define OPSLIMIT_NEW (OPSLIMIT * 2)
+
+hydro_pwhash_upgrade(stored, master_key, OPSLIMIT_NEW, MEMLIMIT, THREADS);
+```
+
 ## Purpose
 
 Secret keys used to encrypt or sign confidential data have to be chosen from a very large keyspace.
@@ -184,6 +191,20 @@ int hydro_pwhash_reencrypt(
 The `hydro_pwhash_reencrypt()` function reencrypts a representative `stored` using the current master key `master_key` and a new master key `new_master_key`.
 
 It updates `stored` in-place and returns `0` on success. If the representative couldn't be decrypted using `master_key`, the function returns `-1`. 
+
+### Updating the parameters
+
+If previously passwords become too fast to verify after a hardware upgrade, stored representatives can be upgraded with new parameters without requiring the original passwords.
+
+```c
+int hydro_pwhash_upgrade(uint8_t       stored[hydro_pwhash_STOREDBYTES],
+                         const uint8_t master_key[hydro_pwhash_MASTERKEYBYTES],
+                         uint64_t opslimit, size_t memlimit, uint8_t threads);
+```
+
+The `hydro_pwhash_upgrade()` function upgrades in-place a previously computed representative `stored` encrypted using the master key `master_key`, to the new parameters `opslimit`, `memlimit` and `threads`.
+
+Note that parameters can only be increased. Trying to reduce the value of an existing parameter will not change the original value.
 
 ## Constants
 
