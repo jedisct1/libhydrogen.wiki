@@ -216,6 +216,31 @@ The function returns `0` on success, or `-1` if the data couldn't be decrypted u
 #define hydro_pwhash_STOREDBYTES 128
 ```
 
-## Note
+## Algorithm
+
+Constants:
+```
+enc_alg = 0x01
+hash_alg = 0x01
+context = "hydro_pw"
+```
+
+Password stretching:
+```
+h := H(context, passwd_len || passwd || salt || hash_alg || threads || memlimit || h_len)
+s := F(h)
+for i in 0..opslimit:
+  s[..F_RATE] := i || {0}
+  s := F(s)
+h := s[F_RATE + 1..]
+```
+
+Encrypted representative format:
+```
+params := hash_alg || threads || opslimit || memlimit || salt || h
+enc_rep := E(k=master_key, msg_id=enc_alg, context, enc_alg || params)
+```
+
+## Notes
 
 If multiple clients can simultaneously log in on a shared server, the computation requirements can exhaust the server's resources. In order to mitigate this, passwords can be pre-hashed on the client. A lower number of iterations on the server will then be acceptable.
