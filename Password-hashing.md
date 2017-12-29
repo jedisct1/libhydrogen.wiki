@@ -218,4 +218,4 @@ The function returns `0` on success, or `-1` if the data couldn't be decrypted u
 
 ## Note
 
-If multiple clients can simultaneously log in on a shared server, the computation requirements can exhaust the server's resources. In order to mitigate this, passwords can be pre-hashed on the client. A low number of iterations on the server will then be acceptable.
+If multiple clients can simultaneously log in on a shared server, the computation requirements can exhaust the server's resources. In order to mitigate this, passwords can be pre-hashed on the client. A lower number of iterations on the server will then be acceptable.
