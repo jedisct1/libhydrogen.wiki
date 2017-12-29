@@ -206,6 +206,8 @@ The `hydro_pwhash_upgrade()` function upgrades in-place a previously computed re
 
 Note that parameters can only be increased. Trying to reduce the value of an existing parameter will not change the original value.
 
+The function returns `0` on success, or `-1` if the data couldn't be decrypted using the provided master password.
+
 ## Constants
 
 ```c
