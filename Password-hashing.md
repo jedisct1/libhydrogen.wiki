@@ -62,7 +62,7 @@ if (hydro_pwhash_reencrypt(stored, master_key, new_master_key) != 0) {
 }
 ```
 
-### Example: update parameters of an existing hash
+### Example: update the parameters of an existing hash
 ```c
 #define OPSLIMIT_NEW (OPSLIMIT * 2)
 
