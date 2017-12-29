@@ -223,6 +223,7 @@ Constants:
 enc_alg = 0x01
 hash_alg = 0x01
 context = "hydro_pw"
+F_RATE = 16
 ```
 
 Password stretching:
