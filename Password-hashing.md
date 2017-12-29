@@ -229,7 +229,7 @@ F_RATE = 16
 Password stretching:
 ```
 h := H(context, passwd_len || passwd || salt || hash_alg || threads || memlimit || h_len)
-s := F(h)
+s := F(h ^ 1)
 for i in 0..opslimit:
   s[..F_RATE] := i || {0}
   s := F(s)
