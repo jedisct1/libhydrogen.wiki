@@ -51,6 +51,14 @@ void randombytes_buf_deterministic(
 The `randombytes_buf_deterministic()` function stores `len` bytes into `buf` indistinguishable from random bytes without knowing `seed`. For a given seed, this function will always output the same sequence.
 This function is mainly useful for writing tests.
 
+## Ratcheting
+
+```c
+void randombytes_ratchet(void);
+````
+
+The `randombytes_ratchet()` function erases part of the state and replaces the secret key, making it impossible to recover the previous states in case the current one ever gets exposed due to a vulnerability.
+
 ## Constants
 
 ```c
