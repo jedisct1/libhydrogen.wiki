@@ -55,9 +55,17 @@ This function is mainly useful for writing tests.
 
 ```c
 void randombytes_ratchet(void);
-````
+```
 
 The `randombytes_ratchet()` function erases part of the state and replaces the secret key, making it impossible to recover the previous states in case the current one ever gets exposed due to a vulnerability.
+
+## Reseeding
+
+```c
+void randombytes_reseed(void);
+```
+
+The `randombytes_reseed()` function must be called after a `fork()` call.
 
 ## Constants
 
@@ -67,4 +75,4 @@ The `randombytes_ratchet()` function erases part of the state and replaces the s
 
 ## Note
 
-If this is used in an application inside a VM, and the VM is snapshotted and restored, then the above functions may produce the same output.
+If this is used in an application inside a VM, and the VM is snapshotted and restored, then the above functions will produce the same output.
