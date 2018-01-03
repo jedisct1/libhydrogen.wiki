@@ -2,7 +2,7 @@
 
 This API transforms an arbitrary-long input into a fixed length fingerprint, and offers a lot of flexibility regarding the key and output sizes.
 
-It accepts any key size between 128 and 256 bits, and can produce a result of any size from 128 bits to 524,280 bits.
+It accepts an optional `hydro_hash_KEYBYTES` bytes key, and can produce a result of any size from 128 bits to 524,280 bits.
 
 ## Single-part example without a key
 
@@ -13,7 +13,7 @@ It accepts any key size between 128 and 256 bits, and can produce a result of an
 
 uint8_t hash[hydro_hash_BYTES];
 
-hydro_hash_hash(hash, sizeof hash, MESSAGE, MESSAGE_LEN, CONTEXT, NULL, 0);
+hydro_hash_hash(hash, sizeof hash, MESSAGE, MESSAGE_LEN, CONTEXT, NULL);
 ```
 
 ## Single-part example with a key
@@ -26,9 +26,9 @@ hydro_hash_hash(hash, sizeof hash, MESSAGE, MESSAGE_LEN, CONTEXT, NULL, 0);
 uint8_t hash[hydro_hash_BYTES];
 uint8_t key[hydro_hash_KEYBYTES];
 
-hydro_hash_keygen(key, sizeof key);
+hydro_hash_keygen(key);
 
-hydro_hash_hash(hash, sizeof hash, MESSAGE, MESSAGE_LEN, CONTEXT, key, sizeof key);
+hydro_hash_hash(hash, sizeof hash, MESSAGE, MESSAGE_LEN, CONTEXT, key);
 ```
 
 ## Multi-part example with a key
@@ -44,9 +44,9 @@ uint8_t hash[hydro_hash_BYTES];
 uint8_t key[hydro_hash_KEYBYTES];
 hydro_hash_state state;
 
-hydro_hash_keygen(key, sizeof key);
+hydro_hash_keygen(key);
 
-hydro_hash_init(&state, CONTEXT, key, sizeof key);
+hydro_hash_init(&state, CONTEXT, key);
 
 hydro_hash_update(&state, MESSAGE_PART1, MESSAGE_PART1_LEN);
 hydro_hash_update(&state, MESSAGE_PART2, MESSAGE_PART2_LEN);
@@ -67,15 +67,14 @@ Sample use cases:
 This API requires a context. Refer to the documentation on [[contexts|Contexts]] for more information.
 
 ```c
-void hydro_hash_keygen(uint8_t *key, size_t key_len);
+void hydro_hash_keygen(uint8_t *key);
 ```
 
-The `hydro_hash_keygen()` function creates a secret key of size `key_len` suitable for use with the `hydro_hash_*` API.
+The `hydro_hash_keygen()` function creates a secret key suitable for use with the `hydro_hash_*` API.
 
 ```c
 int hydro_hash_hash(uint8_t *out, size_t out_len, const void *in_,
-    size_t in_len, const char ctx[hydro_hash_CONTEXTBYTES], const uint8_t *key,
-    size_t key_len);
+    size_t in_len, const char ctx[hydro_hash_CONTEXTBYTES], const uint8_t *key);
 ```
 
 The `hydro_hash_hash()` function puts a fingerprint of the message `in_` whose length is `inlen` bytes into `out`.
@@ -85,19 +84,17 @@ The minimum recommended output size is `hydro_hash_BYTES`. This size makes it pr
 
 But for specific use cases, the size can be any value between `hydro_hash_BYTES_MIN` (included) and `hydro_hash_BYTES_MAX` (included).
 
-`key` can be `NULL` and `keylen` can be `0`. In this case, a message will always have the same fingerprint, similar to the `MD5` or `SHA-1` functions for which `hydro_hash_hash()` is a faster and more secure alternative.
+`key` can be `NULL`. In this case, a message will always have the same fingerprint, similar to the `MD5` or `SHA-1` functions for which `hydro_hash_hash()` is a faster and more secure alternative.
 
 But a key can also be specified. A message will always have the same fingerprint for a given key, but different keys used to hash the same message are very likely to produce distinct fingerprints.
 
 In particular, the key can be used to make sure that different applications generate different fingerprints even if they process the same data.
 
-The recommended key size is `hydro_hash_KEYBYTES` bytes.
-
-However, the key size can by any value between `hydro_hash_KEYBYTES_MIN` (included) and `hydro_hash_KEYBYTES_MAX` (included).
+The key size is `hydro_hash_KEYBYTES` bytes.
 
 ```c
 int hydro_hash_init(hydro_hash_state *state,
-    const char ctx[hydro_hash_CONTEXTBYTES], const uint8_t *key, size_t key_len);
+    const char ctx[hydro_hash_CONTEXTBYTES], const uint8_t *key);
 
 int hydro_hash_update(hydro_hash_state *state, const void *in_, size_t in_len);
 
@@ -124,8 +121,6 @@ This alternative API is especially useful to process very large files and data s
 #define hydro_hash_BYTES_MIN 16
 #define hydro_hash_CONTEXTBYTES 8
 #define hydro_hash_KEYBYTES 32
-#define hydro_hash_KEYBYTES_MAX 32
-#define hydro_hash_KEYBYTES_MIN 16
 ```
 
 ## Data types
