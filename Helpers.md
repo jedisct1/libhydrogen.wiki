@@ -40,8 +40,8 @@ The string is stored into `hex` and includes a nul byte (`\0`) terminator.
 The function returns `hex` on success, or `NULL` on overflow. It evaluates in constant time for a given size.
 
 ```c
-int hydro_hex2bin(uint8_t *bin, size_t bin_maxlen, const char *hex,
-    size_t hex_len, const char *ignore, size_t *bin_len, const char **hex_end);
+ssize_t hydro_hex2bin(uint8_t *bin, size_t bin_maxlen, const char *hex, size_t hex_len,
+    const char *ignore, const char **hex_end_p);
 ```
 
 The `hydro_hex2bin()` function parses a hexadecimal string `hex` and converts it to a byte sequence.
@@ -57,7 +57,7 @@ The `hydro_hex2bin()` function parses a hexadecimal string `hex` and converts it
 The parser stops when a non-hexadecimal, non-ignored character is found or when `bin_maxlen` bytes have been written.
 
 The function returns `-1` if more than `bin_maxlen` bytes would be required to store the parsed string.
-It returns `0` on success and sets `hex_end`, if it is not `NULL`, to a pointer to the character following the last parsed character.
+It returns the number of written bytes on success and sets `hex_end`, if it is not `NULL`, to a pointer to the character following the last parsed character.
 
 It evaluates in constant time for a given length and format.
 
