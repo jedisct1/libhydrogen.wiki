@@ -83,3 +83,23 @@ Given `b1_` and `b2_`, two `len` bytes numbers encoded in little-endian format, 
 - `1` if `b1_` is greater than `b2_` 
 
 The comparison is done in constant time for a given length.
+
+## Padding
+
+Most modern cryptographic constructions disclose message lengths. The ciphertext for a given message will always have the same length, or add a constant number of bytes to it.
+
+For most applications, this is not an issue. But in some specific situations, such as interactive remote shells, hiding the length may be desirable. Padding can be used for that purpose.
+
+```c
+ssize_t hydro_pad(unsigned char *buf, size_t unpadded_buflen, size_t blocksize,
+    size_t max_buflen);
+```
+
+The `hydro_pad()` function adds extra bytes to `buf` using the ISO/IEC 7816-4 padding algorithm, so that the total length becomes a multiple of `blocksize`.
+The function returns the padded size, or `-1` it this would exceed `max_buflen`.
+
+```c
+ssize_t hydro_unpad(const unsigned char *buf, size_t padded_buflen, size_t blocksize);
+```
+
+The `hydro_unpad()` function computes the original, unpadded length of a message previously padded using hydro_pad(). The original length is returned, or `-1` if the padding is incorrect.
