@@ -35,6 +35,24 @@ However, the peers public keys will be exchanged. Discovered public keys can the
 
 [[XX variant API documentation|XX variant]]
 
+## Common data types
+
+```c
+typedef struct hydro_kx_keypair {
+    uint8_t pk[hydro_kx_PUBLICKEYBYTES];
+    uint8_t sk[hydro_kx_SECRETKEYBYTES];
+} hydro_kx_keypair;
+
+typedef struct hydro_kx_session_keypair {
+    uint8_t rx[hydro_kx_SESSIONKEYBYTES];
+    uint8_t tx[hydro_kx_SESSIONKEYBYTES];
+} hydro_kx_session_keypair;
+
+typedef struct hydro_kx_state {
+  ...
+} hydro_kx_state;
+```
+
 ## Algorithm
 
 These protocols use constructions from the NOISE framework, with the Gimli construction used for hashing and encryption.
