@@ -27,7 +27,8 @@ Server: process the initial request from the client, and compute the session key
 ```c
 hydro_kx_session_keypair session_kp;
 
-if (hydro_kx_kk_2(&session_kp, packet2, packet1, NULL, client_static_kp.pk, &server_static_kp) != 0) {
+if (hydro_kx_kk_2(&session_kp, packet2, packet1, NULL,
+    client_static_kp.pk, &server_static_kp) != 0) {
   // abort
 }
 // Done! session_kp.tx is the key for sending data to the client,
