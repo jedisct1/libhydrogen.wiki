@@ -197,11 +197,3 @@ typedef struct hydro_kx_state {
   ...
 } hydro_kx_state;
 ```
-
-## Algorithm
-
-The protocol is the `NOISE_XX` construction from the Noise framework, with the Gimli construction used for hashing and encryption.
-
-The AEAD construction is similar to the NORX v3.0 AEAD construction, with the following differences:
-- The header includes all the metadata, including the nonce
-- Gimli is the permutation function
