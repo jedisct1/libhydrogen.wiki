@@ -62,6 +62,14 @@ typedef struct hydro_kx_state {
 } hydro_kx_state;
 ```
 
+## Pre-shared keys
+
+These key exchange mechanisms support optional pre-shared secret keys.
+
+In order to do so, the `psk` parameter present in the above APIs can be either set to `NULL,` or to `hydro_kx_PSKBYTES` secret bytes.
+
+If `psk` is not `NULL`, the same value has to be used with all functions involved in the key exchange, and has to be the same on the client and on the server.
+
 ## Algorithm
 
 These protocols use constructions from the [NOISE](https://noiseprotocol.org/) framework, with the Gimli construction used for hashing and encryption.
