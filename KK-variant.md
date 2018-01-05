@@ -20,14 +20,14 @@ Client: initiate a key exchange
 ```c
 hydro_kx_state st_client;
 
-hydro_kx_kk_1(&st_client, packet1, NULL, server_static_kp.pk, &client_static_kp);
+hydro_kx_kk_1(&st_client, packet1, server_static_kp.pk, &client_static_kp);
 ```
 
 Server: process the initial request from the client, and compute the session keys
 ```c
 hydro_kx_session_keypair session_kp;
 
-if (hydro_kx_kk_2(&session_kp, packet2, packet1, NULL,
+if (hydro_kx_kk_2(&session_kp, packet2, packet1,
     client_static_kp.pk, &server_static_kp) != 0) {
   // abort
 }
