@@ -66,3 +66,7 @@ The `hydro_kx_keygen()` function generates a long-term key pair.
 `kp->pk` contains the public key (`hydro_kx_PUBLICKEYBYTES` bytes) and `kp->sk` contains the secret key (`hydro_kx_SECRETKEYBYTES` bytes).
 
 These long-term keys can be reused indefinitely, even though rotating them from time to time is highly recommended in case the secret key ever gets leaked.
+
+## Note
+
+This documentation page is incomplete. You help to make is nice and useful would be really appreciated!
