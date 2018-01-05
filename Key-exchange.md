@@ -4,7 +4,7 @@ Using the key exchange API, two parties can securely compute a set of ephemeral,
 
 Libhydrogen implements three key exchange mechanisms, based on the NOISE framework, to fulfill different use cases:
 
-# The N key exchange variant
+## The N key exchange variant
 
 - What the client needs to know about the server: the server's public key
 - What the server needs to know about the client: nothing
@@ -13,7 +13,7 @@ This variant is designed to anonymously send messages to a recipient using its p
 
 [[N variant API documentation|N variant]]
 
-# The KK key exchange variant
+## The KK key exchange variant
 
 - What the client needs to know about the server: the server's public key
 - What the server needs to know about the client: the client's public key
@@ -22,7 +22,7 @@ This variant is designed to exchange messages between two parties that already k
 
 [[KK variant API documentation|KK variant]]
 
-# The XX key exchange variant
+## The XX key exchange variant
 
 - What the client needs to know about the server: nothing
 - What the server needs to know about the client: nothing
