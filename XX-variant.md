@@ -75,8 +75,6 @@ This API is designed for online protocols, and requires two round trips:
 
 Two sessions keys are eventually computed. The former can be used to encrypt data sent from the client to the server, the later can be used in the other direction.
 
-The underlying protocol is based on the [Noise](http://noiseprotocol.org/) (`Noise_XX` pattern) specification.
-
 ## Usage
 
 ### Generating static keys
