@@ -179,21 +179,3 @@ The function returns `0` on success and `-1` is the received packet doesn't appe
 #define hydro_kx_XX_PACKET2BYTES 80
 #define hydro_kx_XX_PACKET3BYTES 48
 ```
-
-## Data types
-
-```c
-typedef struct hydro_kx_keypair {
-    uint8_t pk[hydro_kx_PUBLICKEYBYTES];
-    uint8_t sk[hydro_kx_SECRETKEYBYTES];
-} hydro_kx_keypair;
-
-typedef struct hydro_kx_session_keypair {
-    uint8_t rx[hydro_kx_SESSIONKEYBYTES];
-    uint8_t tx[hydro_kx_SESSIONKEYBYTES];
-} hydro_kx_session_keypair;
-
-typedef struct hydro_kx_state {
-  ...
-} hydro_kx_state;
-```
