@@ -7,6 +7,7 @@
 * [[Secret-key encryption|Secret-key encryption]]
 * [[Public-key signatures|Public-key signatures]]
 * [[Key exchange|Key exchange]]
+  * [[XX variant|XX variant]]
 * [[Password hashing|Password hashing]]
 * [[Helpers|Helpers]]
 * [[Bindings for other programming languages|Bindings]]
