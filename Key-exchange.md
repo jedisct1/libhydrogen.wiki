@@ -11,12 +11,16 @@ Libhydrogen implements three key exchange mechanisms, based on the NOISE framewo
 
 This variant is designed to anonymously send messages to a recipient using its public key.
 
+[[N variant|N variant]]
+
 # The KK key exchange variant
 
 - What the client needs to know about the server: the server's public key
 - What the server needs to know about the client: the client's public key
 
 This variant is designed to exchange messages between two parties that already know each other's public key.
+
+[[KK variant|KK variant]]
 
 # The XX key exchange variant
 
@@ -28,6 +32,8 @@ This is the most versatile variant, but it requires two round trips.
 In this variant, the client and the server don't need to share any prior data.
 
 However, the peers public keys will be exchanged. Discovered public keys can then be discarded, used for authentication, or reused later with the KK variant.
+
+[[XX variant|XX variant]]
 
 ## Algorithm
 
