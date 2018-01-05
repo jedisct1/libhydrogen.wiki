@@ -7,6 +7,8 @@
 * [[Secret-key encryption|Secret-key encryption]]
 * [[Public-key signatures|Public-key signatures]]
 * [[Key exchange|Key exchange]]
+  * [[N variant|N variant]]
+  * [[KK variant|KK variant]]
   * [[XX variant|XX variant]]
 * [[Password hashing|Password hashing]]
 * [[Helpers|Helpers]]
