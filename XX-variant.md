@@ -99,9 +99,7 @@ int hydro_kx_xx_1(hydro_kx_state *state,
 
 The `hydro_kx_xx_1()` function is called by a client initiating a connection. It initializes the local state `state`, computes an ephemeral key pair, and puts the first packet to send to the server into `packet1`.
 
-`psk` is an optional pre-shared secret key: it can be either `NULL`, or a `hydro_kx_PSKBYTES` bytes. If it is not `NULL`, the same `psk` must be used by all functions used in the key exchange, and has to be the same on the client and on the server.
-
-If the `psk` is set, the server can detect a suspicious request after the first packet is received. Without a `psk`, an additional round trip is required.
+If the the pre-shared secret `psk` is set, the server can detect a suspicious request after the first packet is received. Without a pre-shared secret, an additional round trip is required.
 
 ### Second message (server->client)
 
