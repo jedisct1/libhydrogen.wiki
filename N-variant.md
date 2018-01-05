@@ -32,6 +32,12 @@ if (hydro_kx_n_2(&session_kp, packet1, NULL, &server_static_kp) != 0) {
 // The session keys are the same as those computed by the client, but swapped.
 ```
 
+Annex: declarations
+
+```c
+uint8_t packet1[hydro_kx_N_PACKET1BYTES];
+```
+
 ## Usage
 
 ### Generating static keys
