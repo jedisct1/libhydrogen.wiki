@@ -70,6 +70,10 @@ In order to do so, the `psk` parameter present in the above APIs can be either s
 
 If `psk` is not `NULL`, the same value has to be used with all functions involved in the key exchange, and has to be the same on the client and on the server.
 
+In variants accepting anonymous clients, the PSK can be useful to restrict access to a set of clients knowing this extra key.
+
+In variants requiring more than a single round-trip, the PSK can be useful to avoid extra round trips on unsuccessful authentication attempts.
+
 ## Algorithm
 
 These protocols use constructions from the [NOISE](https://noiseprotocol.org/) framework, with the Gimli construction used for hashing and encryption.
