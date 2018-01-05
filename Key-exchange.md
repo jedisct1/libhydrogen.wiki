@@ -25,4 +25,6 @@ This variant is designed to exchange messages between two parties that already k
 
 This is the most versatile variant, but it requires two round trips.
 
-In this variant, the client and the server don't need to share any prior data. However, the peers public keys will be transmitted. Received public keys can be discarded, used for authentication, or reused later with the KK variant.
+In this variant, the client and the server don't need to share any prior data.
+
+However, the peers public keys will be exchanged. Discovered public keys can then be discarded, used for authentication, or reused later with the KK variant.
