@@ -35,6 +35,15 @@ However, the peers public keys will be exchanged. Discovered public keys can the
 
 [[XX variant API documentation|XX variant]]
 
+## Common constants
+
+```c
+#define hydro_kx_SESSIONKEYBYTES 32
+#define hydro_kx_PUBLICKEYBYTES 32
+#define hydro_kx_SECRETKEYBYTES 32
+#define hydro_kx_PSKBYTES 32
+```
+
 ## Common data types
 
 ```c
