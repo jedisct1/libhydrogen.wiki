@@ -63,8 +63,7 @@ typedef struct hydro_kx_state {
 ```
 
 ## Algorithm
-
-These protocols use constructions from the NOISE framework, with the Gimli construction used for hashing and encryption.
+These protocols use constructions from the [NOISE](https://noiseprotocol.org/) framework, with the Gimli construction used for hashing and encryption.
 
 The AEAD construction is similar to the NORX v3.0 AEAD construction, with the following differences:
 - The header includes all the metadata, including the nonce
