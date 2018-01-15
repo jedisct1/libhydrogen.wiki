@@ -2,7 +2,13 @@
 
 Using the key exchange API, two parties can securely compute a set of ephemeral, shared secret keys, that can be used to securely exchange messages.
 
-Libhydrogen implements three key exchange mechanisms, based on the NOISE framework, to fulfill different use cases:
+The general pattern two build a secure channel is:
+
+* Pick the variant that fits your application needs
+* Use the `hydro_kx_` functions from that variant to build and parse packets to be exchanged between parties
+* Eventually, both parties will compute a shared secret, that can be used with `hydro_secretbox()`.
+
+Libhydrogen implements three variants based on the NOISE framework:
 
 ## The N key exchange variant
 
