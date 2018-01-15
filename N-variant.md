@@ -57,6 +57,27 @@ The `hydro_kx_keygen()` function generates a long-term key pair.
 
 These long-term keys can be reused indefinitely, even though rotating them from time to time is highly recommended in case the secret key ever gets leaked.
 
+### First message (client->server)
+
+```c
+int hydro_kx_n_1(hydro_kx_session_keypair *kp, uint8_t packet1[hydro_kx_N_PACKET1BYTES],
+                 const uint8_t psk[hydro_kx_PSKBYTES],
+                 const uint8_t peer_static_pk[hydro_kx_PUBLICKEYBYTES]);
+```
+
+The `hydro_kx_n_1()` function computes a key pair `kp` using the server's public key `peer_static_pk`, and builds a packet `packet` that has to be sent to the server.
+It returns `0` on success, and `-1` on error.
+
+### Processing the packet received from the client (on the server)
+
+```c
+int hydro_kx_n_2(hydro_kx_session_keypair *kp, const uint8_t packet1[hydro_kx_N_PACKET1BYTES],
+                 const uint8_t psk[hydro_kx_PSKBYTES], const hydro_kx_keypair *static_kp);
+```
+
+The `hydro_kx_n_2()` function computes a key pair `kp` using the packet `packet1` received from the client.
+It returns `0` on success, and `-1` on error.
+
 ## Note
 
 This documentation page is incomplete. You help to make is nice and useful would be really appreciated!
