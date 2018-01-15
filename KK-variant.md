@@ -1,5 +1,10 @@
 # Key exchange using the KK variant
 
+* What the client needs to know about the server: the server's public key
+* What the server needs to know about the client: the client's public key
+
+This variant is designed to exchange messages between two parties that already know each other's public key.
+
 ## Example
 
 Client: generate a long-term key pair
