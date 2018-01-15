@@ -1,5 +1,10 @@
 # Key exchange using the N variant
 
+* What the client needs to know about the server: the server's public key
+* What the server needs to know about the client: nothing
+
+This variant is designed to anonymously send messages to a recipient using its public key.
+
 ## Example
 
 Server: generate a long-term key pair
