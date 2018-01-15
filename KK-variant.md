@@ -72,6 +72,37 @@ The `hydro_kx_keygen()` function generates a long-term key pair.
 
 These long-term keys can be reused indefinitely, even though rotating them from time to time is highly recommended in case the secret key ever gets leaked.
 
-## Note
+### First message (client->server)
 
-This documentation page is incomplete. You help to make is nice and useful would be really appreciated!
+```c
+int hydro_kx_kk_1(hydro_kx_state *state, uint8_t packet1[hydro_kx_KK_PACKET1BYTES],
+                  const uint8_t           peer_static_pk[hydro_kx_PUBLICKEYBYTES],
+                  const hydro_kx_keypair *static_kp);
+```
+
+The `hydro_kx_kk_1()` function is called by a client initiating a connection. It initializes the local state state, computes an ephemeral key pair, and puts the first packet to send to the server into `packet1`.
+
+### Second message (server->client)
+
+```c
+int hydro_kx_kk_2(hydro_kx_session_keypair *kp, uint8_t packet2[hydro_kx_KK_PACKET2BYTES],
+                  const uint8_t           packet1[hydro_kx_KK_PACKET1BYTES],
+                  const uint8_t           peer_static_pk[hydro_kx_PUBLICKEYBYTES],
+                  const hydro_kx_keypair *static_kp);
+```
+
+The `hydro_kx_kk_2()` function has to be called by the server after a client request `packet1` has been received.
+
+It validates the request, computes an ephemeral key pair, puts it into `kp`, and stores the packet to send to the client into `packet2`.
+
+###  Third message (client->server)
+
+```c
+int hydro_kx_kk_3(hydro_kx_state *state, hydro_kx_session_keypair *kp,
+                  const uint8_t packet2[hydro_kx_KK_PACKET2BYTES],
+                  const uint8_t peer_static_pk[hydro_kx_PUBLICKEYBYTES]);
+```
+
+The `hydro_kx_xx_3()` function has to be called by the client after having received the packet from the server, `packet2`.
+
+It validates the packet, computes the shared session key and puts it into `kp`.
