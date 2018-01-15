@@ -77,7 +77,3 @@ int hydro_kx_n_2(hydro_kx_session_keypair *kp, const uint8_t packet1[hydro_kx_N_
 
 The `hydro_kx_n_2()` function computes a key pair `kp` using the packet `packet1` received from the client.
 It returns `0` on success, and `-1` on error.
-
-## Note
-
-This documentation page is incomplete. You help to make is nice and useful would be really appreciated!
