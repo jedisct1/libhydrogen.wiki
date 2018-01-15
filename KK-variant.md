@@ -103,6 +103,6 @@ int hydro_kx_kk_3(hydro_kx_state *state, hydro_kx_session_keypair *kp,
                   const uint8_t peer_static_pk[hydro_kx_PUBLICKEYBYTES]);
 ```
 
-The `hydro_kx_xx_3()` function has to be called by the client after having received the packet from the server, `packet2`.
+The `hydro_kx_kk_3()` function has to be called by the client after having received the packet from the server, `packet2`.
 
 It validates the packet, computes the shared session key and puts it into `kp`.
