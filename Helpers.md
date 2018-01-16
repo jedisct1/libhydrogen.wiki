@@ -40,7 +40,7 @@ The string is stored into `hex` and includes a nul byte (`\0`) terminator.
 The function returns `hex` on success, or `NULL` on overflow. It evaluates in constant time for a given size.
 
 ```c
-ssize_t hydro_hex2bin(uint8_t *bin, size_t bin_maxlen, const char *hex, size_t hex_len,
+int hydro_hex2bin(uint8_t *bin, size_t bin_maxlen, const char *hex, size_t hex_len,
     const char *ignore, const char **hex_end_p);
 ```
 
@@ -91,7 +91,7 @@ Most modern cryptographic constructions disclose message lengths. The ciphertext
 For most applications, this is not an issue. But in some specific situations, such as interactive remote shells, hiding the length may be desirable. Padding can be used for that purpose.
 
 ```c
-ssize_t hydro_pad(unsigned char *buf, size_t unpadded_buflen, size_t blocksize,
+int hydro_pad(unsigned char *buf, size_t unpadded_buflen, size_t blocksize,
     size_t max_buflen);
 ```
 
