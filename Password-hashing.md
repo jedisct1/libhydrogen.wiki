@@ -103,6 +103,7 @@ If the database ever gets breached, the list of hashed passwords will be complet
 The storage format supports reencryption and algorithm upgrades.
 
 The `hydro_pwhash_keygen()` function creates a new master key. This operation is usually performed offline.
+For that feature to be valuable, always use that function to create the key; do not use a password instead.
 
 ### Deriving a deterministic, high-entropy key from a password
 
