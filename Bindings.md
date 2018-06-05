@@ -4,3 +4,4 @@
 * Rust: [rust-libhydrogen-sys](https://github.com/jedisct1/rust-libhydrogen-sys) and [rust-libhydrogen](https://github.com/jedisct1/rust-libhydrogen) (WIP)
 * PHP: [phydro](https://github.com/phplang/phydro)
 * Python: [pyhy](https://github.com/someburner/pyhy)
+* NodeJS: [node-libhydrogen-binding](https://github.com/trampi/node-libhydrogen-binding)
