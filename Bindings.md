@@ -1,5 +1,7 @@
 # Bindings for other programming languages
 
+* Erlang: [helium](https://github.com/starbelly/helium)
+* Go: [libhydrogen-go](https://github.com/someburner/libhydrogen-go)
 * MRuby: [mruby-libhydrogen](https://github.com/Asmod4n/mruby-libhydrogen)
 * Rust: [rust-libhydrogen-sys](https://github.com/jedisct1/rust-libhydrogen-sys) and [rust-libhydrogen](https://github.com/jedisct1/rust-libhydrogen) (WIP)
 * PHP: [phydro](https://github.com/phplang/phydro)
