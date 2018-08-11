@@ -136,7 +136,7 @@ Finally:
 #define hydro_sign_BYTES 64
 #define hydro_sign_CONTEXTBYTES 8
 #define hydro_sign_PUBLICKEYBYTES 32
-#define hydro_sign_SECRETKEYBYTES 32
+#define hydro_sign_SECRETKEYBYTES 64
 #define hydro_sign_SEEDBYTES 32
 ```
 
