@@ -12,6 +12,9 @@ Features:
 - Can generate cryptographically-secure random numbers, even on Arduino boards.
 - Attempts to mitigate the implications of accidental misuse.
 
+Side goal:
+- Design the libsodium v2 API.
+
 Non-goals:
 - Having multiple primitives serving the same purpose, even to provide compatibility with other libraries.
 - Networking -- but a simple key exchange API based on the NOISE protocol is available.
