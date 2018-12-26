@@ -2,7 +2,7 @@
 
 ## Example: create a master, long-term secret key
 ```c
-uint8_t master_key[hydro_pwhash_KEYBYTES];
+uint8_t master_key[hydro_pwhash_MASTERKEYBYTES];
 hydro_pwhash_keygen(master_key);
 ```
 
