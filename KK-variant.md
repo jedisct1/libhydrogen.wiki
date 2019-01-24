@@ -100,7 +100,7 @@ It validates the request, computes an ephemeral key pair, puts it into `kp`, and
 ```c
 int hydro_kx_kk_3(hydro_kx_state *state, hydro_kx_session_keypair *kp,
                   const uint8_t packet2[hydro_kx_KK_PACKET2BYTES],
-                  const uint8_t peer_static_pk[hydro_kx_PUBLICKEYBYTES]);
+                  const hydro_kx_keypair *static_kp);
 ```
 
 The `hydro_kx_kk_3()` function has to be called by the client after having received the packet from the server, `packet2`.
