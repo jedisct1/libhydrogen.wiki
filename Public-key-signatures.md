@@ -65,14 +65,14 @@ Verifiers need to already know and ultimately trust a public key before messages
 void hydro_sign_keygen(hydro_sign_keypair *kp);
 ```
 
-The `crypto_sign_keygen()` function generates a secret key and a corresponding public key. The public key is put into `kp->pk` (`hydro_sign_PUBLICKEYBYTES` bytes) and the secret key into `kp->sk` (`hydro_sign_SECRETKEYBYTES` bytes).
+The `hydro_sign_keygen()` function generates a secret key and a corresponding public key. The public key is put into `kp->pk` (`hydro_sign_PUBLICKEYBYTES` bytes) and the secret key into `kp->sk` (`hydro_sign_SECRETKEYBYTES` bytes).
 
 ```c
 void hydro_sign_keygen_deterministic(
     hydro_sign_keypair *kp, const uint8_t seed[hydro_sign_SEEDBYTES]);
 ```
 
-Using `hydro_sign_keygen_deterministic()`, the key pair can be deterministically derived from a single key `seed` (`crypto_sign_SEEDBYTES` bytes).
+Using `hydro_sign_keygen_deterministic()`, the key pair can be deterministically derived from a single key `seed` (`hydro_sign_SEEDBYTES` bytes).
 
 ## Single-part signature
 
@@ -84,7 +84,7 @@ int hydro_sign_create(uint8_t csig[hydro_sign_BYTES], const void *m_,
 
 The `hydro_sign_create()` function computes a signature for a message `m_` whose length is `mlen` bytes, using the secret key `sk` and a [[context|Contexts]] `ctx`.
 
-The signature is put into `csig`, and is `crypto_sign_BYTES` bytes long.
+The signature is put into `csig`, and is `hydro_sign_BYTES` bytes long.
 
 ```c
 int hydro_sign_verify(const uint8_t csig[hydro_sign_BYTES], const void *m_,
@@ -92,7 +92,7 @@ int hydro_sign_verify(const uint8_t csig[hydro_sign_BYTES], const void *m_,
     const uint8_t pk[hydro_sign_PUBLICKEYBYTES]);
 ```
 
-The `crypto_sign_verify()` function checks that the signed message `m_` whose length is `smlen` bytes has a valid signature for the public key `pk` and the [[context|Contexts]] `ctx`.
+The `hydro_sign_verify()` function checks that the signed message `m_` whose length is `smlen` bytes has a valid signature for the public key `pk` and the [[context|Contexts]] `ctx`.
 
 If the signature is doesn't appear to be valid, the function returns `-1`.
 
