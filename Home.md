@@ -20,6 +20,3 @@ Non-goals:
 - Networking -- but a simple key exchange API based on the NOISE protocol is available.
 - Interoperability with other libraries.
 - Replacing libsodium. Libhydrogen tries to keep the number of APIs and the code size down to a minimum.
-
-Note:
-- Official [statement](https://gimli.cr.yp.to/statement.html) from the Gimli team regarding Hamburg's cryptanalysis (whose attack didn't apply to libhydrogen's constructions to start with).
