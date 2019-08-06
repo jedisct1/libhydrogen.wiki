@@ -9,3 +9,4 @@
 * Python: [pyhy](https://github.com/someburner/pyhy)
 * NodeJS: [node-libhydrogen-binding](https://github.com/trampi/node-libhydrogen-binding)
 * C#: [Hydrogen-CSharp](https://github.com/nxrighthere/Hydrogen-CSharp)
+* Java: [Hydride](https://github.com/libly/hydride-java)
