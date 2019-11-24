@@ -55,7 +55,9 @@ The `hydro_kx_keygen()` function generates a long-term key pair.
 
 `kp->pk` contains the public key (`hydro_kx_PUBLICKEYBYTES` bytes) and `kp->sk` contains the secret key (`hydro_kx_SECRETKEYBYTES` bytes).
 
-These long-term keys can be reused indefinitely, even though rotating them from time to time is highly recommended in case the secret key ever gets leaked.
+The client creates a new ephemeral key for every session, providing forward secrecy for all messages sent by the client. However, if the server's secret key ever gets compromised, sessions keys can be recovered.
+
+For that reason, and while long-term keys could be reused indefinitely, rotating them from time to time remains highly recommended.
 
 ### First message (client->server)
 
