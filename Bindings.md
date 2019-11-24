@@ -11,3 +11,5 @@
 * C#: [Hydrogen-CSharp](https://github.com/nxrighthere/Hydrogen-CSharp)
 * Java: [Hydride](https://github.com/libly/hydride-java)
 * Java (Android): [Hydride-Android](https://github.com/libly/hydride-android)
+* Carp: [Hydrogen](https://veitheller.de/hydrogen/)
+* Janet: [Jhydro](https://janet-lang.github.io/jhydro/)
