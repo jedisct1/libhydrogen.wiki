@@ -13,3 +13,4 @@
 * Java (Android): [Hydride-Android](https://github.com/libly/hydride-android)
 * Carp: [Hydrogen](https://veitheller.de/hydrogen/)
 * Janet: [Jhydro](https://janet-lang.github.io/jhydro/)
+* Deno plugin: [deno-libhydrogen](https://github.com/chiefbiiko/deno-libhydrogen)
