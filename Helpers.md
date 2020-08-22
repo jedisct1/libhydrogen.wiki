@@ -96,7 +96,7 @@ int hydro_pad(unsigned char *buf, size_t unpadded_buflen, size_t blocksize,
 ```
 
 The `hydro_pad()` function adds extra bytes to `buf` using the ISO/IEC 7816-4 padding algorithm, so that the total length becomes a multiple of `blocksize`.
-The function returns the padded size, or `-1` it this would exceed `max_buflen`.
+The function returns the padded size, or `-1` if this would exceed `max_buflen`.
 
 ```c
 ssize_t hydro_unpad(const unsigned char *buf, size_t padded_buflen, size_t blocksize);
