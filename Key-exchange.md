@@ -2,7 +2,7 @@
 
 Using the key exchange API, two parties can securely compute a set of ephemeral, shared secret keys, that can be used to securely exchange messages.
 
-The general pattern two build a secure channel is:
+The general pattern to build a secure channel is:
 
 * Pick the variant that fits your application needs
 * Use the `hydro_kx_` functions from that variant to build and parse packets to be exchanged between parties
