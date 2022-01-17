@@ -172,7 +172,7 @@ The function returns `0` on success and `-1` is the received packet doesn't appe
 ## Constants
 
 ```c
-#define hydro_kx_XX_PACKET1BYTES 32
-#define hydro_kx_XX_PACKET2BYTES 80
-#define hydro_kx_XX_PACKET3BYTES 48
+#define hydro_kx_XX_PACKET1BYTES 48
+#define hydro_kx_XX_PACKET2BYTES 96
+#define hydro_kx_XX_PACKET3BYTES 64
 ```
