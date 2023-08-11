@@ -9,7 +9,7 @@ uint32_t r_in_0_to_99 = hydro_random_uniform(100);
 uint8_t buf[32];
 hydro_random_buf(buf, sizeof buf);
 
-uint8_t seed[hydro_random_SEED] = { 0 };
+uint8_t seed[hydro_random_SEEDBYTES] = { 0 };
 hydro_random_buf_deterministic(buf, sizeof buf, seed);
 ```
 
