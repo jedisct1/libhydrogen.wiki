@@ -135,7 +135,7 @@ int hydro_pwhash_create(uint8_t       stored[hydro_pwhash_STOREDBYTES],
                         uint64_t opslimit, size_t memlimit, uint8_t threads);
 ```
 
-The `hydro_pwhash_create()` function computes a fixed-length (`hydro_pwhash_STOREDBYTES` bytes), hashed, encrypted, authenticated representative of the password `passwd` of length ``passwd_len`, that can be safely stored in a database.
+The `hydro_pwhash_create()` function computes a fixed-length (`hydro_pwhash_STOREDBYTES` bytes), hashed, encrypted, authenticated representative of the password `passwd` of length `passwd_len`, that can be safely stored in a database.
 
 This representative can be used to later check if a user provided password is likely to be the original one, without ever storing the password in the database.
 

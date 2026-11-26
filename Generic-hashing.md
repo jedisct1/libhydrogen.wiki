@@ -77,7 +77,7 @@ int hydro_hash_hash(uint8_t *out, size_t out_len, const void *in_,
     size_t in_len, const char ctx[hydro_hash_CONTEXTBYTES], const uint8_t *key);
 ```
 
-The `hydro_hash_hash()` function puts a fingerprint of the message `in_` whose length is `inlen` bytes into `out`.
+The `hydro_hash_hash()` function puts a fingerprint of the message `in_` whose length is `in_len` bytes into `out`.
 The output size can be chosen by the application.
 
 The minimum recommended output size is `hydro_hash_BYTES`. This size makes it practically impossible for two messages to produce the same fingerprint.
@@ -103,9 +103,9 @@ int hydro_hash_final(hydro_hash_state *state, uint8_t *out, size_t out_len);
 
 The message doesn't have to be provided as a single chunk. The `hash` operation also supports a streaming API.
 
-The `hydro_hash_init()` function initializes a state `state` with a key `key` (that can be `NULL`), in order to eventually produce `outlen` bytes of output.
+The `hydro_hash_init()` function initializes a state `state` with a key `key` (that can be `NULL`), in order to eventually produce `out_len` bytes of output.
 
-Each chunk of the complete message can then be sequentially processed by calling `hydro_hash_update()`, providing the previously initialized state `state`, a pointer to the chunk `in_` and the length of the chunk in bytes, `inlen`.
+Each chunk of the complete message can then be sequentially processed by calling `hydro_hash_update()`, providing the previously initialized state `state`, a pointer to the chunk `in_` and the length of the chunk in bytes, `in_len`.
 
 The `hydro_hash_final()` function completes the operation and puts the final fingerprint into `out` as `outlen` bytes.
 

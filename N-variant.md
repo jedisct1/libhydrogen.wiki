@@ -67,7 +67,7 @@ int hydro_kx_n_1(hydro_kx_session_keypair *kp, uint8_t packet1[hydro_kx_N_PACKET
                  const uint8_t peer_static_pk[hydro_kx_PUBLICKEYBYTES]);
 ```
 
-The `hydro_kx_n_1()` function computes a key pair `kp` using the server's public key `peer_static_pk`, and builds a packet `packet` that has to be sent to the server.
+The `hydro_kx_n_1()` function computes a key pair `kp` using the server's public key `peer_static_pk`, and builds a packet `packet1` that has to be sent to the server.
 It returns `0` on success, and `-1` on error.
 
 ### Processing the packet received from the client (on the server)

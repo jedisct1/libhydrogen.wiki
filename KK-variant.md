@@ -80,7 +80,7 @@ int hydro_kx_kk_1(hydro_kx_state *state, uint8_t packet1[hydro_kx_KK_PACKET1BYTE
                   const hydro_kx_keypair *static_kp);
 ```
 
-The `hydro_kx_kk_1()` function is called by a client initiating a connection. It initializes the local state state, computes an ephemeral key pair, and puts the first packet to send to the server into `packet1`.
+The `hydro_kx_kk_1()` function is called by a client initiating a connection. It initializes the local state, computes an ephemeral key pair, and puts the first packet to send to the server into `packet1`.
 
 ### Second message (server->client)
 
@@ -95,7 +95,7 @@ The `hydro_kx_kk_2()` function has to be called by the server after a client req
 
 It validates the request, computes an ephemeral key pair, puts it into `kp`, and stores the packet to send to the client into `packet2`.
 
-###  Third message (client->server)
+### Third message (client->server)
 
 ```c
 int hydro_kx_kk_3(hydro_kx_state *state, hydro_kx_session_keypair *kp,

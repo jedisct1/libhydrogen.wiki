@@ -4,7 +4,7 @@
 * What the server needs to know about the client: nothing
 
 This is the most versatile variant, but it requires two round trips.
-In this variant, the client and the server don't need to share any prior data. However, the peers public keys will be exchanged. Discovered public keys can then be discarded, used for authentication, or reused later with the KK variant.
+In this variant, the client and the server don't need to share any prior data. However, the peers' public keys will be exchanged. Discovered public keys can then be discarded, used for authentication, or reused later with the KK variant.
 
 ## Example
 
@@ -76,10 +76,10 @@ Using this API, a client and a server can securely generate and exchange session
 This API is designed for online protocols, and requires two round trips:
 - The initiator (client) sends a key exchange request.
 - The listener (server) receives the request, validates it, and sends a packet to the client.
-- The client validates the packet, compute the session keys, and sends a last packet to the server. The client learns the server public key as well, and can drop the connection if it doesn't match an expected public key.
-- The server use this packet and previous data in order to compute the same session keys. The server learns the client public key as well.
+- The client validates the packet, computes the session keys, and sends a last packet to the server. The client learns the server public key as well, and can drop the connection if it doesn't match an expected public key.
+- The server uses this packet and previous data in order to compute the same session keys. The server learns the client public key as well.
 
-Two sessions keys are eventually computed. The former can be used to encrypt data sent from the client to the server, the later can be used in the other direction.
+Two sessions keys are eventually computed. The former can be used to encrypt data sent from the client to the server, the latter can be used in the other direction.
 
 ## Usage
 
@@ -105,7 +105,7 @@ int hydro_kx_xx_1(hydro_kx_state *state,
 
 The `hydro_kx_xx_1()` function is called by a client initiating a connection. It initializes the local state `state`, computes an ephemeral key pair, and puts the first packet to send to the server into `packet1`.
 
-If the the pre-shared secret `psk` is set, the server can detect a suspicious request after the first packet is received. Without a pre-shared secret, an additional round trip is required.
+If the pre-shared secret `psk` is set, the server can detect a suspicious request after the first packet is received. Without a pre-shared secret, an additional round trip is required.
 
 ### Second message (server->client)
 
@@ -120,7 +120,7 @@ The `hydro_kx_xx_2()` function has to be called by the server after a client req
 
 It validates the request, computes an ephemeral key pair, and puts the packet to send to the client into `packet2`.
 
-The function returns `0` on success and `-1` is the received packet doesn't appear to be valid.
+The function returns `0` on success and `-1` if the received packet doesn't appear to be valid.
 
 ### Third message (client->server)
 
@@ -167,7 +167,7 @@ It validates the packet, computes the session key (identical to the one computed
 `peer_static_pk` can be `NULL`, but if it is not, the function will use it to store a copy of the client's public key.
 The server can then decide to drop the connection if it doesn't match an expected key.
 
-The function returns `0` on success and `-1` is the received packet doesn't appear to be valid.
+The function returns `0` on success and `-1` if the received packet doesn't appear to be valid.
 
 ## Constants
 

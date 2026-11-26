@@ -92,9 +92,9 @@ int hydro_sign_verify(const uint8_t csig[hydro_sign_BYTES], const void *m_,
     const uint8_t pk[hydro_sign_PUBLICKEYBYTES]);
 ```
 
-The `hydro_sign_verify()` function checks that the signed message `m_` whose length is `smlen` bytes has a valid signature for the public key `pk` and the [[context|Contexts]] `ctx`.
+The `hydro_sign_verify()` function checks that the signed message `m_` whose length is `mlen` bytes has a valid signature for the public key `pk` and the [[context|Contexts]] `ctx`.
 
-If the signature is doesn't appear to be valid, the function returns `-1`.
+If the signature doesn't appear to be valid, the function returns `-1`.
 
 On success, it returns `0`.
 
